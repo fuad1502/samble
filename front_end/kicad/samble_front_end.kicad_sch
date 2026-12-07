@@ -2993,6 +2993,136 @@
 				(justify left top)
 			)
 		)
+		(pin "CS_N" input
+			(at 101.6 35.56 180)
+			(uuid "19fe4601-6c68-451e-bd58-e2ab4822c34e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "IRQ" output
+			(at 101.6 38.1 180)
+			(uuid "fca84ae2-5ff8-4b94-be2a-76766f2ad5b8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "LVDS_RX_CLK_N" output
+			(at 127 45.72 0)
+			(uuid "35872900-23d5-459c-b18a-c1820fb6d2ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LVDS_RX_CLK_P" output
+			(at 127 43.18 0)
+			(uuid "92e264bc-cefb-4992-848f-3998046c38b5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LVDS_RX_N" output
+			(at 127 50.8 0)
+			(uuid "13646eb4-7f07-4de7-a618-7ec17d5291ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LVDS_RX_P" output
+			(at 127 48.26 0)
+			(uuid "7ffa77e4-ab60-4cdd-a993-03c9fb6abd22")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LVDS_TX_CLK_N" input
+			(at 127 58.42 0)
+			(uuid "b5bd261d-1b91-4d78-837d-d480010c39e5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LVDS_TX_CLK_P" input
+			(at 127 55.88 0)
+			(uuid "66126a10-6391-451a-b44e-6140c68fa24a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LVDS_TX_N" input
+			(at 127 63.5 0)
+			(uuid "5b6a135f-6f40-4169-abea-15d6bb6438ad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LVDS_TX_P" input
+			(at 127 60.96 0)
+			(uuid "5075aa90-bbee-492f-9a5a-3edb2bf54c7a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "MISO" input
+			(at 101.6 30.48 180)
+			(uuid "f9162c25-a484-4c20-8677-528f521815e9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "MOSI" output
+			(at 101.6 27.94 180)
+			(uuid "19ad003d-d3c2-4d8d-9179-5195efa5736d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SCLK" input
+			(at 101.6 33.02 180)
+			(uuid "1a886eb2-b972-4cc3-9075-b6e07126fd89")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "samble_front_end"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
