@@ -1,0 +1,6 @@
+*.kicad_pcb text eol=lf
+*.kicad_sch text eol=lf
+*.kicad_pro text eol=lf
+*.kicad_mod text eol=lf
+
+fp-lib-table  text eol=lf
