@@ -4659,16 +4659,6 @@
 		)
 		(uuid "30f6810b-fbba-4598-8971-64b96a933543")
 	)
-	(label "~{RESET}"
-		(at 9.9363 6.3872 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3768a1aa-c097-482b-86ad-8bf69d1782a3")
-	)
 	(label "RF_ANT"
 		(at 257.81 36.83 270)
 		(effects
@@ -4798,16 +4788,6 @@
 			(justify left bottom)
 		)
 		(uuid "b3d3eb12-c4ed-460b-a439-e1fcce59a68f")
-	)
-	(label "~{RESET}"
-		(at 6.1263 2.5772 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bca5392e-1905-4d42-be0e-f4782c8482ee")
 	)
 	(label "EVDD"
 		(at 86.36 102.87 180)
@@ -5623,7 +5603,7 @@
 				)
 			)
 		)
-		(property "Footprint" "2450FB15A050E_JOT"
+		(property "Footprint" "2450FB15A0050001E:2450FB15A050E_JOT"
 			(at 240.03 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -9799,7 +9779,7 @@
 				)
 			)
 		)
-		(property "Footprint" "QFN48_PQ_MCH"
+		(property "Footprint" "AT86RF215IQ:QFN48_PQ_MCH"
 			(at 123.19 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -10631,7 +10611,7 @@
 				)
 			)
 		)
-		(property "Footprint" "CONSMA001-SMD-G-T:LINX_CONSMA001-SMD-G-T"
+		(property "Footprint" "CONSMA001_SMD_G_T:LINX_CONSMA001-SMD-G-T"
 			(at 267.97 34.29 0)
 			(hide yes)
 			(show_name no)
