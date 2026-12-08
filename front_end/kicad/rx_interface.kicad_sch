@@ -196,6 +196,197 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "74xGxx:74LVC1G80"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -5.08 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "74LVC1G80"
+				(at 7.62 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Single D Flip-Flop, Inverted Output, Low-Voltage CMOS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Single D Flip-Flop CMOS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT* SG*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "74LVC1G80_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "74LVC1G80_1_1"
+				(pin input line
+					(at -12.7 5.08 0)
+					(length 5.08)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input clock
+					(at -12.7 -5.08 0)
+					(length 5.08)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -12.7 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 5.08 180)
+					(length 5.08)
+					(name "~{Q}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 12.7 270)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "74xGxx:74LVC1GU04"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -1120,6 +1311,12 @@
 		(uuid "6c74fc5f-0237-4331-b1b1-3d1e21e6cedf")
 	)
 	(junction
+		(at 154.94 95.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7bd9a56c-1f9c-43d5-abaa-85e17a845585")
+	)
+	(junction
 		(at 203.2 40.64)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1144,16 +1341,16 @@
 		(uuid "ab940068-796e-4e69-a529-c479b558a8fc")
 	)
 	(junction
-		(at 142.24 85.09)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b8a93fee-8c67-4188-83d3-4ae02b806d45")
-	)
-	(junction
 		(at 254 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dff8df1e-a1e6-49ce-945c-2b56ede62e79")
+	)
+	(junction
+		(at 154.94 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e08dc4fd-cebe-4248-97cd-29c8e68eebe2")
 	)
 	(junction
 		(at 228.6 40.64)
@@ -1349,6 +1546,16 @@
 	)
 	(wire
 		(pts
+			(xy 154.94 95.25) (xy 154.94 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "428ae17b-2239-4e53-a325-7ee07ffefc61")
+	)
+	(wire
+		(pts
 			(xy 203.2 81.28) (xy 191.77 81.28)
 		)
 		(stroke
@@ -1479,16 +1686,6 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 85.09) (xy 142.24 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "711d20e0-9327-4de8-b739-886f47b849c2")
-	)
-	(wire
-		(pts
 			(xy 114.3 33.02) (xy 114.3 35.56)
 		)
 		(stroke
@@ -1539,6 +1736,16 @@
 	)
 	(wire
 		(pts
+			(xy 129.54 92.71) (xy 129.54 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fd4053c-fa9d-41f5-94d5-3c1a14146f0b")
+	)
+	(wire
+		(pts
 			(xy 228.6 40.64) (xy 217.17 40.64)
 		)
 		(stroke
@@ -1576,6 +1783,16 @@
 			(type default)
 		)
 		(uuid "97ba7b9a-6a21-4f9c-b0e6-b7138e37dd7c")
+	)
+	(wire
+		(pts
+			(xy 154.94 95.25) (xy 157.48 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97cbd265-148e-41cf-b3ae-af3c4f0a482a")
 	)
 	(wire
 		(pts
@@ -1679,16 +1896,6 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 92.71) (xy 129.54 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c7315db5-8cdd-47e8-a5e7-713f13604ad3")
-	)
-	(wire
-		(pts
 			(xy 116.84 154.94) (xy 116.84 157.48)
 		)
 		(stroke
@@ -1736,6 +1943,16 @@
 			(type default)
 		)
 		(uuid "ef193e85-4023-4c0d-b810-71372a609c73")
+	)
+	(wire
+		(pts
+			(xy 129.54 95.25) (xy 154.94 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "efc416ed-fe81-4c25-b87f-f5c98f4a62dc")
 	)
 	(wire
 		(pts
@@ -1797,15 +2014,15 @@
 		)
 		(uuid "3de62ba6-e312-4bc3-9156-8e4d6f8f4568")
 	)
-	(label "RX_CLK"
-		(at 133.35 45.72 0)
+	(label "RX_CLK_2"
+		(at 157.48 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "3e18561a-6b3d-4f94-840e-32a552add59a")
+		(uuid "49e1ac55-21eb-4ac7-aa41-e87ba35d438a")
 	)
 	(label "RX_CLK_N"
 		(at 162.56 63.5 0)
@@ -2047,7 +2264,7 @@
 		)
 		(uuid "fd0f3c27-a4b6-44c2-92c3-8bc43ad80de6")
 	)
-	(hierarchical_label "RX_Q2"
+	(hierarchical_label "RX_Q1"
 		(shape output)
 		(at 132.08 130.81 0)
 		(effects
@@ -2069,6 +2286,17 @@
 		)
 		(uuid "72c2de15-2f5b-48e2-a4bd-ad71cd40a19a")
 	)
+	(hierarchical_label "RX_CLK_SYNC"
+		(shape output)
+		(at 157.48 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "86778f57-71ea-48aa-adca-a4d92dec9a05")
+	)
 	(hierarchical_label "LVDS_RX_P"
 		(shape input)
 		(at 35.56 43.18 180)
@@ -2080,7 +2308,7 @@
 		)
 		(uuid "8c482b24-e70c-49a2-8408-4128d40cbb6a")
 	)
-	(hierarchical_label "RX_Q0"
+	(hierarchical_label "RX_Q3"
 		(shape output)
 		(at 100.33 133.35 0)
 		(effects
@@ -2102,7 +2330,7 @@
 		)
 		(uuid "981ad069-6678-4255-9d48-696118599c11")
 	)
-	(hierarchical_label "RX_Q3"
+	(hierarchical_label "RX_Q0"
 		(shape output)
 		(at 132.08 165.1 0)
 		(effects
@@ -2124,7 +2352,7 @@
 		)
 		(uuid "d392fa15-45e7-485a-a2de-2617c1b70917")
 	)
-	(hierarchical_label "RX_Q1"
+	(hierarchical_label "RX_Q2"
 		(shape output)
 		(at 100.33 167.64 0)
 		(effects
@@ -2137,14 +2365,14 @@
 	)
 	(hierarchical_label "RX_CLK"
 		(shape output)
-		(at 157.48 92.71 0)
+		(at 133.35 45.72 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "ee92d2e1-3dfe-4cbc-ae71-9d34b267be05")
+		(uuid "fe099ea9-3b0e-41b5-8068-a8a668a96c9e")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2621,6 +2849,95 @@
 			(project "samble_front_end"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/50fd1886-47af-4311-b6b9-83844c7a4c38"
 					(reference "C31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "74xGxx:74LVC1G80")
+		(at 142.24 97.79 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "252380ec-d9cd-406f-8066-e683aec9b45a")
+		(property "Reference" "U9"
+			(at 156.21 86.2898 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74LVC1G80"
+			(at 156.21 88.8298 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 142.24 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+			(at 142.24 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Single D Flip-Flop, Inverted Output, Low-Voltage CMOS"
+			(at 142.24 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "5"
+			(uuid "eebb21d7-8c3e-4293-8b30-514c2dc9754e")
+		)
+		(pin "1"
+			(uuid "ed5f5aec-cac9-4e06-841a-d81364a93eb2")
+		)
+		(pin "2"
+			(uuid "d6a6403d-b439-45b8-b2a4-c2c089488265")
+		)
+		(pin "4"
+			(uuid "1378ac20-fd80-4b78-bf4a-176bf683d794")
+		)
+		(pin "3"
+			(uuid "03bc6e29-9f3c-4d41-b1ff-5fd44f675b19")
+		)
+		(instances
+			(project "samble_front_end"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/50fd1886-47af-4311-b6b9-83844c7a4c38"
+					(reference "U9")
 					(unit 1)
 				)
 			)
@@ -4647,94 +4964,6 @@
 			(project "samble_front_end"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/50fd1886-47af-4311-b6b9-83844c7a4c38"
 					(reference "U8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "74xGxx:74LVC1G79")
-		(at 142.24 97.79 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "856fa657-e1cc-40ab-b4e8-006fb249b6f7")
-		(property "Reference" "U15"
-			(at 156.21 86.2898 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "74LVC1G79"
-			(at 158.75 88.8298 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 142.24 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
-			(at 142.24 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Single D Flip-Flop, Low-Voltage CMOS"
-			(at 142.24 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "0da9505b-baba-4f2b-ad1c-31ee75ae8206")
-		)
-		(pin "4"
-			(uuid "738f3aad-6d02-46ce-8882-205e49fe1a8c")
-		)
-		(pin "3"
-			(uuid "80f4d734-ab30-4a71-97bc-378025d3c929")
-		)
-		(pin "1"
-			(uuid "5f0625fc-1891-41f1-95c6-9818865aee15")
-		)
-		(pin "5"
-			(uuid "2c869fd5-85c6-4c4c-a312-62bef3b50e26")
-		)
-		(instances
-			(project "samble_front_end"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/50fd1886-47af-4311-b6b9-83844c7a4c38"
-					(reference "U15")
 					(unit 1)
 				)
 			)
