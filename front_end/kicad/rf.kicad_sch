@@ -4609,7 +4609,7 @@
 		)
 		(uuid "fcdf8dd5-388b-4960-83f2-3a459d74e84e")
 	)
-	(label "RF_N"
+	(label "RF_P"
 		(at 154.94 39.37 180)
 		(effects
 			(font
@@ -4739,7 +4739,7 @@
 		)
 		(uuid "88106c4e-4067-4d31-b4f5-9281b869fd85")
 	)
-	(label "RF_P"
+	(label "RF_N"
 		(at 243.84 39.37 0)
 		(effects
 			(font

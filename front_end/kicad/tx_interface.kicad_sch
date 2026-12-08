@@ -3234,7 +3234,7 @@
 		)
 		(uuid "d83909e3-6395-403b-9720-e4ad815362ea")
 	)
-	(label "RX_CLK"
+	(label "RX_CLK_P"
 		(at 127 102.87 180)
 		(effects
 			(font
@@ -3345,29 +3345,7 @@
 		)
 		(uuid "2d170053-96da-4706-b602-a86bcb262da4")
 	)
-	(hierarchical_label "LVDS_TX_CLK_N"
-		(shape output)
-		(at 99.06 48.26 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "3f9dde9d-727e-4433-bbc2-bb74d75547b9")
-	)
 	(hierarchical_label "LVDS_TX_N"
-		(shape output)
-		(at 35.56 48.26 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "47cfb56a-7ab4-4083-97ec-2e848dff1407")
-	)
-	(hierarchical_label "LVDS_TX_P"
 		(shape output)
 		(at 35.56 43.18 180)
 		(effects
@@ -3376,7 +3354,29 @@
 			)
 			(justify right)
 		)
-		(uuid "702e35ab-62a3-40c5-91a4-fecd6c34594e")
+		(uuid "69a9de0d-9a0e-4695-a52d-e5a89f4caa8e")
+	)
+	(hierarchical_label "LVDS_TX_CLK_N"
+		(shape output)
+		(at 99.06 43.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7444bdef-b0b7-4a0a-8dbd-994b1f0ce3fb")
+	)
+	(hierarchical_label "LVDS_TX_P"
+		(shape output)
+		(at 35.56 48.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7efc07ab-0f27-4d3c-8c59-17115974e325")
 	)
 	(hierarchical_label "TX_Q1"
 		(shape input)
@@ -3411,17 +3411,6 @@
 		)
 		(uuid "9c9bfe87-27dd-4164-a268-966e02b8478e")
 	)
-	(hierarchical_label "LVDS_TX_CLK_P"
-		(shape output)
-		(at 99.06 43.18 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a40bb80f-c4a3-49fc-bbf7-90d5fc778219")
-	)
 	(hierarchical_label "RX_CLK_P"
 		(shape input)
 		(at 129.54 63.5 180)
@@ -3443,6 +3432,17 @@
 			(justify left)
 		)
 		(uuid "c861454e-54f0-4ba1-b2a0-e7c3a37a0357")
+	)
+	(hierarchical_label "LVDS_TX_CLK_P"
+		(shape output)
+		(at 99.06 48.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cd019467-79df-4a5a-a083-2fef83db68df")
 	)
 	(symbol
 		(lib_id "power:GND")
