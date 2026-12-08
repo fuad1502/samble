@@ -3230,12 +3230,6 @@
 		(uuid "66a7ddeb-5b2e-4073-8f48-e4c9ac7fc6ec")
 	)
 	(junction
-		(at 99.06 118.11)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "69894192-d9d1-4e63-a1a2-2d3d62288d9c")
-	)
-	(junction
 		(at 127 36.83)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3324,6 +3318,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c556d8e0-6c56-4a3b-b1c1-97132514ac3b")
+	)
+	(junction
+		(at 99.06 118.11)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d062e978-7330-454b-82f3-1dcd0a3072b1")
 	)
 	(junction
 		(at 146.05 161.29)
@@ -3488,6 +3488,16 @@
 			(type default)
 		)
 		(uuid "137a56a2-b120-4928-9c58-b106c0823dd7")
+	)
+	(wire
+		(pts
+			(xy 99.06 118.11) (xy 123.19 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "137f06b8-2f70-4235-a83f-fc8e2d1e3661")
 	)
 	(wire
 		(pts
@@ -4148,16 +4158,6 @@
 			(type default)
 		)
 		(uuid "a84211b4-bcec-4477-8509-fc9d5991894e")
-	)
-	(wire
-		(pts
-			(xy 99.06 118.11) (xy 123.19 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a9fe7830-554e-4ba6-9932-050f8a43634e")
 	)
 	(wire
 		(pts
@@ -5175,7 +5175,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
 			(at 92.71 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -5198,6 +5198,17 @@
 			)
 		)
 		(property "Description" "Inductor"
+			(at 92.71 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LQG15HS5N6S02D"
 			(at 92.71 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -5255,7 +5266,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 129.54 160.3248 0)
 			(hide yes)
 			(show_name no)
@@ -5279,6 +5290,17 @@
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 125.73 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E103KA01D"
+			(at 125.73 161.29 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5337,7 +5359,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 39.0652 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -5360,6 +5382,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 38.1 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R60J105KE19D"
 			(at 38.1 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -5498,7 +5531,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 89.8652 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -5521,6 +5554,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 88.9 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E103KA01D"
 			(at 88.9 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -5614,6 +5658,17 @@
 				)
 			)
 		)
+		(property "MPN" "2450FB15A0050001E"
+			(at 240.03 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "f794625b-dfb8-4988-bb07-4eb5b4f011f6")
 		)
@@ -5636,88 +5691,6 @@
 			(project "samble_front_end"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/0857b6dd-3ab0-4c29-a917-c2f8d90a6c1f"
 					(reference "U2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 99.06 121.92 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "2b5047ea-20ba-4e9f-ae28-bee7d54ba57d")
-		(property "Reference" "C9"
-			(at 102.87 120.6499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100p"
-			(at 102.87 123.1899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 100.0252 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 99.06 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "83be61de-67fd-484f-9576-500216dab6e8")
-		)
-		(pin "1"
-			(uuid "7dc39a9a-04ef-4223-9c3e-0994dacf3cc2")
-		)
-		(instances
-			(project "samble_front_end"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/0857b6dd-3ab0-4c29-a917-c2f8d90a6c1f"
-					(reference "C9")
 					(unit 1)
 				)
 			)
@@ -5837,7 +5810,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 208.5848 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -5860,6 +5833,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 209.55 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E103KA01D"
 			(at 209.55 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -5997,7 +5981,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 146.05 160.3248 0)
 			(hide yes)
 			(show_name no)
@@ -6021,6 +6005,17 @@
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 142.24 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E103KA01D"
+			(at 142.24 161.29 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6079,7 +6074,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 89.8652 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -6102,6 +6097,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 88.9 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E103KA01D"
 			(at 88.9 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -6474,7 +6480,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 97.79 81.5848 0)
 			(hide yes)
 			(show_name no)
@@ -6498,6 +6504,17 @@
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 101.6 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GJM1555C1H1R8BB01D"
+			(at 101.6 82.55 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6596,6 +6613,99 @@
 			(project "samble_front_end"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/0857b6dd-3ab0-4c29-a917-c2f8d90a6c1f"
 					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 99.06 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "551e220a-bfb7-49fa-a85a-3f27b0f8b6c1")
+		(property "Reference" "C68"
+			(at 102.87 120.6499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100p"
+			(at 102.87 123.1899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 100.0252 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 99.06 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H101JA01D"
+			(at 99.06 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "138861cc-5731-4871-8309-3a4d3041b1c8")
+		)
+		(pin "1"
+			(uuid "0a7e40aa-37b9-47e2-80cc-97d3c57be581")
+		)
+		(instances
+			(project "samble_front_end"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/0857b6dd-3ab0-4c29-a917-c2f8d90a6c1f"
+					(reference "C68")
 					(unit 1)
 				)
 			)
@@ -6715,7 +6825,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 64.4652 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -6738,6 +6848,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 63.5 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R60J105KE19D"
 			(at 63.5 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -6990,6 +7111,17 @@
 				)
 			)
 		)
+		(property "MPN" "TL3301NF160QG/P010515"
+			(at 66.04 105.41 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1121c791-3b58-4246-9e4a-20dee6380294")
 		)
@@ -7061,6 +7193,17 @@
 			)
 		)
 		(property "Description" "300mA Capacitor-Free Low Dropout Voltage Regulator, Fixed Output 3.0V, SOT-23-5"
+			(at 53.34 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLV73330PDBVR"
 			(at 53.34 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -7286,7 +7429,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 97.79 68.8848 0)
 			(hide yes)
 			(show_name no)
@@ -7310,6 +7453,17 @@
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 101.6 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GJM1555C1H1R8BB01D"
+			(at 101.6 69.85 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7366,7 +7520,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 154.94 150.8252 0)
 			(hide yes)
 			(show_name no)
@@ -7390,6 +7544,17 @@
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 158.75 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H101JA01D"
+			(at 158.75 149.86 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7604,7 +7769,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 248.92 33.3248 0)
 			(hide yes)
 			(show_name no)
@@ -7628,6 +7793,17 @@
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 252.73 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GJM1555C1HR80WB01D"
+			(at 252.73 34.29 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7765,7 +7941,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 64.262 91.44 90)
 			(hide yes)
 			(show_name no)
@@ -7788,6 +7964,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 66.04 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402JR-0710KL"
 			(at 66.04 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -8006,7 +8193,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 198.4248 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -8029,6 +8216,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 199.39 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H101JA01D"
 			(at 199.39 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8167,7 +8365,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 198.4248 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -8190,6 +8388,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 199.39 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H101JA01D"
 			(at 199.39 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -8249,7 +8458,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 89.8652 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -8272,6 +8481,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 88.9 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E103KA01D"
 			(at 88.9 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -8332,7 +8552,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 208.5848 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -8355,6 +8575,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 209.55 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E103KA01D"
 			(at 209.55 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -8651,7 +8882,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 100.0252 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -8674,6 +8905,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 99.06 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H101JA01D"
 			(at 99.06 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -9124,7 +9366,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 121.92 150.8252 0)
 			(hide yes)
 			(show_name no)
@@ -9148,6 +9390,17 @@
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 125.73 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H101JA01D"
+			(at 125.73 149.86 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9286,7 +9539,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 198.4248 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -9309,6 +9562,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 199.39 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H101JA01D"
 			(at 199.39 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -9366,7 +9630,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 138.43 150.8252 0)
 			(hide yes)
 			(show_name no)
@@ -9390,6 +9654,17 @@
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 142.24 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H101JA01D"
+			(at 142.24 149.86 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9549,6 +9824,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 123.19 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AT86RF215IQ-ZU"
 			(at 123.19 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -10017,6 +10303,17 @@
 				)
 			)
 		)
+		(property "MPN" "ECS-2520MV-260-BN-TR"
+			(at 116.84 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "4"
 			(uuid "91979800-c775-4c86-8ec8-7bf813f08e14")
 		)
@@ -10070,7 +10367,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 162.56 160.3248 0)
 			(hide yes)
 			(show_name no)
@@ -10094,6 +10391,17 @@
 		)
 		(property "Description" "Unpolarized capacitor"
 			(at 158.75 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E103KA01D"
+			(at 158.75 161.29 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10153,7 +10461,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 208.5848 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -10176,6 +10484,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 209.55 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E103KA01D"
 			(at 209.55 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -10448,7 +10767,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 100.0252 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -10471,6 +10790,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 99.06 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H101JA01D"
 			(at 99.06 33.02 0)
 			(hide yes)
 			(show_name no)
