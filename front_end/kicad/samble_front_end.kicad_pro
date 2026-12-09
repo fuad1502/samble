@@ -588,6 +588,14 @@
       {
         "netclass": "RF",
         "pattern": "/RF/RFN24"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RF/RFN24"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/RF/RFP24"
       }
     ]
   },

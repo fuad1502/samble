@@ -3224,12 +3224,6 @@
 		(uuid "5edd3643-e9b7-401f-a07e-1b2b904944fd")
 	)
 	(junction
-		(at 107.95 69.85)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "63728959-1cc3-49ac-982b-0b28b8f54cb6")
-	)
-	(junction
 		(at 88.9 26.67)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3306,12 +3300,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c556d8e0-6c56-4a3b-b1c1-97132514ac3b")
-	)
-	(junction
-		(at 107.95 82.55)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ca6866b3-1ec9-4e42-b13c-5850f35ed430")
 	)
 	(junction
 		(at 123.19 179.07)
@@ -3995,16 +3983,6 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 82.55) (xy 107.95 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "78a45d91-e8fe-4375-a2e1-131121e5d6b1")
-	)
-	(wire
-		(pts
 			(xy 257.81 34.29) (xy 256.54 34.29)
 		)
 		(stroke
@@ -4252,16 +4230,6 @@
 			(type default)
 		)
 		(uuid "a1c7c0dc-475c-4221-b3e8-c7eb5758a627")
-	)
-	(wire
-		(pts
-			(xy 107.95 67.31) (xy 107.95 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a3fd138c-c255-4be2-af88-231d8c525aa4")
 	)
 	(wire
 		(pts
@@ -4813,16 +4781,6 @@
 		)
 		(uuid "077bc7e4-9c70-4227-8b26-82d0cfe71a7e")
 	)
-	(label "RFP24"
-		(at 107.95 67.31 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0ef15b80-6bbf-44e6-ba0c-b06f124e27f0")
-	)
 	(label "AVDD1"
 		(at 173.99 72.39 0)
 		(effects
@@ -4862,16 +4820,6 @@
 			(justify right bottom)
 		)
 		(uuid "3b46eda6-cacd-44ad-998d-7038efe4287c")
-	)
-	(label "RFN24"
-		(at 107.95 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3f73c21e-73e8-483d-83b6-770951ab3f12")
 	)
 	(label "RF_CAP"
 		(at 243.84 31.75 90)
