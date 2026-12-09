@@ -532,7 +532,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.15,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -550,11 +550,11 @@
         "wire_width": 6
       },
       {
-        "clearance": 0.2,
+        "clearance": 0.15,
         "name": "RF",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgb(0, 0, 255)",
         "track_width": 0.3586,
         "tuning_profile": ""
       }
@@ -564,7 +564,32 @@
     },
     "net_colors": {},
     "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "RF",
+        "pattern": "/RF/RF_P"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/RF/RF_N"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/RF/RF_ANT"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/RF/RF_CAP"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/RF/RFP24"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "/RF/RFN24"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
