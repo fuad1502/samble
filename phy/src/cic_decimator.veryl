@@ -53,6 +53,8 @@ module CicDecimator #(
                 o_clk_en =  0;
                 counter  += 1;
             }
+        } else {
+            o_clk_en = 0;
         }
     }
 
