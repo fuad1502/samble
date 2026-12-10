@@ -4,10 +4,18 @@
 
 from migen import *  # pyright: ignore[reportWildcardImportFromLibrary]
 
+from litex.build.io import DDROutput
 from litex.gen import *
 
+from litex.soc.interconnect.stream import AsyncFIFO
 from litex_boards.platforms import tul_pynq_z2
 
+from litex.build.generic_platform import (
+    Pins,
+    Subsignal,
+    IOStandard,
+    GenericPlatform,
+)
 
 from litex.soc.cores.clock import *
 from litex.soc.integration.soc import *
@@ -15,6 +23,155 @@ from litex.soc.integration.builder import *
 from litex.soc.cores.led import LedChaser
 
 from ble_phy import BlePhy
+
+front_end_pmod = [
+    (
+        "front_end_pmod",
+        0,
+        Subsignal("tx_clk", Pins("pmoda:0")),
+        Subsignal("tx_data", Pins("pmoda:2")),
+        Subsignal("rx_clk", Pins("pmoda:4")),
+        Subsignal("rx_data", Pins("pmoda:6")),
+        Subsignal("mosi", Pins("pmoda:1")),
+        Subsignal("miso", Pins("pmoda:3")),
+        Subsignal("sck", Pins("pmoda:5")),
+        Subsignal("csn", Pins("pmoda:7")),
+        IOStandard("LVCMOS33"),
+    )
+]
+
+
+class FrontEnd(Module):
+    def __init__(self, platform: GenericPlatform, pads):
+        # Output
+        self.rx_d1 = Signal()
+        self.rx_d2 = Signal()
+
+        # Input
+        self.tx_d1 = Signal()
+        self.tx_d2 = Signal()
+        self.clk_en = Signal()
+
+        # TX DDR Clock
+        tx_ddr_clk = Instance(
+            "ODDR",
+            p_DDR_CLK_EDGE="SAME_EDGE",
+            p_INIT=0,
+            i_C=ClockSignal("sys"),
+            i_CE=self.clk_en,
+            i_D1=1,
+            i_D2=0,
+            i_R=0,
+            i_S=0,
+            o_Q=pads.tx_clk,
+        )
+        self.specials += tx_ddr_clk  # pyright: ignore[reportOperatorIssue]
+
+        # TX DDR data
+        tx_ddr_data = Instance(
+            "ODDR",
+            p_DDR_CLK_EDGE="SAME_EDGE",
+            p_INIT=0,
+            i_C=ClockSignal("sys"),
+            i_CE=self.clk_en,
+            i_D1=self.tx_d1,
+            i_D2=self.tx_d2,
+            i_R=0,
+            i_S=0,
+            o_Q=pads.tx_data,
+        )
+        self.specials += tx_ddr_data  # pyright: ignore[reportOperatorIssue]
+
+        # Set constraints on TX DDR Clock
+        platform.add_platform_command(
+            "create_generated_clock -name tx_ddr_clk -source [get_pins"
+            " {oddr}/C] -divide_by 1 [get_ports {tx_clk}]",
+            oddr=tx_ddr_clk,
+            tx_clk=pads.tx_clk,
+        )
+
+        # AT86RF215 I/Q specification
+        ddr_clock_freq = 64e6
+        ddr_bit_period = 0.5 / ddr_clock_freq * 1e9
+        t_skew_max = 2
+        t_skew_min = -1
+
+        # Set constraints on TX DDR Data
+        t_setup = ddr_bit_period - t_skew_max
+        t_hold = -t_skew_min
+
+        platform.add_platform_command(
+            f"set_output_delay -clock tx_ddr_clk -max {t_setup:.3f} [get_ports"
+            " {tx_data}]",
+            tx_data=pads.tx_data,
+        )
+
+        platform.add_platform_command(
+            f"set_output_delay -clock tx_ddr_clk -min {-t_hold:.3f} [get_ports"
+            " {tx_data}]",
+            tx_data=pads.tx_data,
+        )
+
+        platform.add_platform_command(
+            f"set_output_delay -clock tx_ddr_clk -clock_fall -max {t_setup:.3f}"
+            "  -add_delay [get_ports {tx_data}]",
+            tx_data=pads.tx_data,
+        )
+
+        platform.add_platform_command(
+            f"set_output_delay -clock tx_ddr_clk -clock_fall -min {-t_hold:.3f}"
+            " -add_delay [get_ports {tx_data}]",
+            tx_data=pads.tx_data,
+        )
+
+        # RX DDR Data
+        self.specials += Instance(
+            "IDDR",
+            p_DDR_CLK_EDGE="SAME_EDGE_PIPELINED",
+            o_Q1=self.rx_d1,
+            o_Q2=self.rx_d2,
+            i_C=pads.rx_clk,
+            i_CE=1,
+            i_D=pads.rx_data,
+            i_R=0,
+            i_S=0,
+        )
+
+        # Set constraints on RX DDR Clock
+        platform.add_platform_command(
+            f"create_clock -name rx_ddr_clk -period {ddr_bit_period * 2:.3f}"
+            " [get_ports {rx_clk}]",
+            rx_clk=pads.rx_clk,
+        )
+
+        # Set constraints on RX DDR Data
+        t_arrive_max = ddr_bit_period / 2 - t_skew_min
+        t_arrive_min = ddr_bit_period / 2 - t_skew_max
+
+        platform.add_platform_command(
+            f"set_input_delay -clock rx_ddr_clk -max {t_arrive_max:.3f}"
+            " [get_ports {rx_data}]",
+            rx_data=pads.rx_data,
+        )
+
+        platform.add_platform_command(
+            f"set_input_delay -clock rx_ddr_clk -min {t_arrive_min:.3f}"
+            " [get_ports {rx_data}]",
+            rx_data=pads.rx_data,
+        )
+
+        platform.add_platform_command(
+            "set_input_delay -clock rx_ddr_clk -clock_fall -max"
+            f" {t_arrive_max:.3f} -add_delay [get_ports {{rx_data}}]",
+            rx_data=pads.rx_data,
+        )
+
+        platform.add_platform_command(
+            "set_input_delay -clock rx_ddr_clk -clock_fall -min"
+            f" {t_arrive_min:.3f} -add_delay [get_ports {{rx_data}}]",
+            rx_data=pads.rx_data,
+        )
+
 
 # CRG ----------------------------------------------------------------------------------------------
 
@@ -100,6 +257,17 @@ class BaseSoC(SoCCore):
             )
         )
         self.irq.add("ble_phy")
+
+        # Front End PMOD
+        platform.add_extension(front_end_pmod)
+        front_end_pmod_pads = platform.request("front_end_pmod")
+        front_end = FrontEnd(platform=platform, pads=front_end_pmod_pads)
+        self.comb += front_end.clk_en.eq(
+            1
+        )  # pyright: ignore[reportOperatorIssue]
+        self.comb += front_end.tx_d1.eq(1)
+        self.comb += front_end.tx_d2.eq(1)
+        self.submodules += front_end  # pyright: ignore[reportOperatorIssue]
 
 
 # Build --------------------------------------------------------------------------------------------
