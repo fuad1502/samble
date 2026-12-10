@@ -1,6 +1,8 @@
 import math
 from pathlib import Path
 
+from clock_enable import ClockEnable
+
 from migen import *  # pyright: ignore[reportWildcardImportFromLibrary]
 
 from litex.gen import *
@@ -9,7 +11,13 @@ from litex.soc.interconnect.csr import *
 
 
 class BlePhy(LiteXModule):
-    def __init__(self, platform, buffer_depth: int = 1020):
+    def __init__(
+        self,
+        platform,
+        sys_clk_freq=100e6,
+        iq_sample_rate=20e6,
+        buffer_depth: int = 1020,
+    ):
         verilator_file = (
             Path(__file__).resolve().parent / ".." / "phy" / "ble_phy.f"
         )
@@ -128,6 +136,10 @@ class BlePhy(LiteXModule):
         )
         self.ev.finalize()
 
+        # Clock enable
+        clk_en = ClockEnable(period=int(sys_clk_freq / iq_sample_rate))
+        self.submodules += clk_en  # pyright: ignore[reportOperatorIssue]
+
         self.specials += Instance(  # pyright: ignore[reportOperatorIssue]
             "ble_phy_TopEmul",
             i_i_aa=self.aa.storage,
@@ -147,5 +159,5 @@ class BlePhy(LiteXModule):
             i_i_buf_pop=self.rx_payload_buf_pop.wr_stb,
             i_i_clk=ClockSignal("sys"),
             i_i_rst=~ResetSignal("sys"),
-            i_i_clk_en=Constant(1),
+            i_i_clk_en=clk_en.ce,
         )

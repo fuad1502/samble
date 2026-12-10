@@ -23,6 +23,7 @@ from litex.soc.integration.builder import *
 from litex.soc.cores.led import LedChaser
 
 from ble_phy import BlePhy
+from clock_enable import ClockEnable
 
 front_end_pmod = [
     (
@@ -57,7 +58,7 @@ class FrontEnd(Module):
             "ODDR",
             p_DDR_CLK_EDGE="SAME_EDGE",
             p_INIT=0,
-            i_C=ClockSignal("sys"),
+            i_C=ClockSignal("sys"),  # TODO: use RX DDR Clock
             i_CE=self.clk_en,
             i_D1=1,
             i_D2=0,
@@ -254,20 +255,24 @@ class BaseSoC(SoCCore):
         self.submodules.ble_phy = (  # pyright: ignore[reportAttributeAccessIssue]
             BlePhy(
                 platform=platform,
+                sys_clk_freq=sys_clk_freq,
+                iq_sample_rate=20e6,
             )
         )
         self.irq.add("ble_phy")
 
-        # Front End PMOD
+        # Front End PMOD ---------------------------------------------------------------------------
         platform.add_extension(front_end_pmod)
         front_end_pmod_pads = platform.request("front_end_pmod")
         front_end = FrontEnd(platform=platform, pads=front_end_pmod_pads)
+        clock_enable = ClockEnable(period=10)
         self.comb += front_end.clk_en.eq(
-            1
+            clock_enable.ce
         )  # pyright: ignore[reportOperatorIssue]
         self.comb += front_end.tx_d1.eq(1)
         self.comb += front_end.tx_d2.eq(1)
         self.submodules += front_end  # pyright: ignore[reportOperatorIssue]
+        self.submodules += clock_enable  # pyright: ignore[reportOperatorIssue]
 
 
 # Build --------------------------------------------------------------------------------------------
