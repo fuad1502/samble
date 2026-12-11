@@ -51,7 +51,6 @@ class FrontEnd(Module):
         # Input
         self.tx_d1 = Signal()
         self.tx_d2 = Signal()
-        self.clk_en = Signal()
 
         # TX DDR Clock
         tx_ddr_clk = Instance(
@@ -59,7 +58,7 @@ class FrontEnd(Module):
             p_DDR_CLK_EDGE="SAME_EDGE",
             p_INIT=0,
             i_C=ClockSignal("sys"),  # TODO: use RX DDR Clock
-            i_CE=self.clk_en,
+            i_CE=1,
             i_D1=1,
             i_D2=0,
             i_R=0,
@@ -74,7 +73,7 @@ class FrontEnd(Module):
             p_DDR_CLK_EDGE="SAME_EDGE",
             p_INIT=0,
             i_C=ClockSignal("sys"),
-            i_CE=self.clk_en,
+            i_CE=1,
             i_D1=self.tx_d1,
             i_D2=self.tx_d2,
             i_R=0,
@@ -265,14 +264,11 @@ class BaseSoC(SoCCore):
         platform.add_extension(front_end_pmod)
         front_end_pmod_pads = platform.request("front_end_pmod")
         front_end = FrontEnd(platform=platform, pads=front_end_pmod_pads)
-        clock_enable = ClockEnable(period=10)
-        self.comb += front_end.clk_en.eq(
-            clock_enable.ce
+        self.comb += front_end.tx_d1.eq(
+            0
         )  # pyright: ignore[reportOperatorIssue]
-        self.comb += front_end.tx_d1.eq(1)
         self.comb += front_end.tx_d2.eq(1)
         self.submodules += front_end  # pyright: ignore[reportOperatorIssue]
-        self.submodules += clock_enable  # pyright: ignore[reportOperatorIssue]
 
 
 # Build --------------------------------------------------------------------------------------------
