@@ -5,4 +5,5 @@
 	(lib (name "OSC_ECS-TXO-32CSMV-260-AN-TR") (type "KiCad") (uri "${KIPRJMOD}/models/footprints/OSC_ECS-TXO-32CSMV-260-AN-TR.pretty") (options "") (descr ""))
 	(lib (name "CONSMA001_SMD_G_T") (type "KiCad") (uri "${KIPRJMOD}/models/footprints/CONSMA001_SMD_G_T.pretty") (options "") (descr ""))
 	(lib (name "pmod") (type "KiCad") (uri "${KIPRJMOD}/models/footprints/pmod.pretty") (options "") (descr ""))
+	(lib (name "samble_logo") (type "KiCad") (uri "${KIPRJMOD}/models/footprints/samble_logo.pretty") (options "") (descr ""))
 )
