@@ -2738,6 +2738,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 162.56 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "baa3d9ee-3a74-4cce-a2a3-70f35f8f6a33")
 		)
@@ -3066,6 +3077,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C76947"
+			(at 48.26 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "86f343cd-1a7d-4226-81f8-05c84ca13fda")
 		)
@@ -3150,6 +3172,17 @@
 			)
 		)
 		(property "MPN" "GRM155R71C104KA88D"
+			(at 82.55 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C71629"
 			(at 82.55 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -3390,6 +3423,17 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 187.96 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
 			(at 187.96 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -3722,6 +3766,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 162.56 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f4f9075e-9080-4d74-a810-201c52f07eb1")
 		)
@@ -3791,6 +3846,17 @@
 			)
 		)
 		(property "Description" "test point"
+			(at 162.56 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
 			(at 162.56 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -3970,6 +4036,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C465731"
+			(at 147.32 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b19a8dce-5603-4144-9b32-2f3610b5ab1e")
 		)
@@ -4060,6 +4137,17 @@
 			)
 		)
 		(property "MPN" "SN65LVDT2DBVR"
+			(at 147.32 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C130020"
 			(at 147.32 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -4252,6 +4340,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C76947"
+			(at 93.98 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "44c0df18-5fd4-4e96-ae1a-612099d916a7")
 		)
@@ -4346,6 +4445,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C71629"
+			(at 59.69 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "de55ee22-8ef8-4121-ab35-4bcf4ed46566")
 		)
@@ -4430,6 +4540,17 @@
 			)
 		)
 		(property "MPN" "GRM1555C1H102JA01D "
+			(at 71.12 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C76947"
 			(at 71.12 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -4681,6 +4802,17 @@
 				)
 			)
 		)
+		(property "LCSC" ""
+			(at 162.56 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f2210cf4-9be8-405a-afb9-7fa4e4b99998")
 		)
@@ -4851,6 +4983,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C71629"
+			(at 105.41 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "cf535b15-d0ce-45fb-b2e7-59964310b713")
 		)
@@ -4935,6 +5078,17 @@
 			)
 		)
 		(property "MPN" "GRM1555C1H102JA01D "
+			(at 25.4 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C76947"
 			(at 25.4 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -5194,6 +5348,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C130020"
+			(at 147.32 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "ec18a1b1-db58-4c86-9802-cc00b9c9b91c")
 		)
@@ -5353,6 +5518,17 @@
 			)
 		)
 		(property "Description" "Generic connector, double row, 02x06, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 186.69 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
 			(at 186.69 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -5723,6 +5899,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C77000"
+			(at 59.69 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "d3bd2bd4-130e-4a4d-b300-cd7930fe6c50")
 		)
@@ -5807,6 +5994,17 @@
 			)
 		)
 		(property "MPN" "GRM155R71C104KA88D"
+			(at 36.83 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C71629"
 			(at 36.83 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -5910,6 +6108,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C15684"
+			(at 25.4 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "f86d42c0-d874-4920-bf42-ca51c728cfe1")
 		)
@@ -5992,6 +6201,17 @@
 			)
 		)
 		(property "MPN" "SN65LVDS1DBVR"
+			(at 147.32 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C465731"
 			(at 147.32 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -6657,6 +6877,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C77000"
+			(at 36.83 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "42da693a-51d2-48e2-9736-fae1fda69b97")
 		)
@@ -6819,6 +7050,17 @@
 			)
 		)
 		(property "MPN" "GRM155R60J105KE19D"
+			(at 48.26 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15684"
 			(at 48.26 156.21 0)
 			(hide yes)
 			(show_name no)
