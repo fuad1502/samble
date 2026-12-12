@@ -8813,7 +8813,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C2151562"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
