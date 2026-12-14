@@ -99,3 +99,53 @@ module AT86RF215DDRTransmitter (
     assign o_tx_d2 = iq_data[31];
     assign o_tx_d1 = iq_data[30];
 }
+
+#[test(ddr_tx_test)]
+module ddr_tx_test {
+    inst clk: $tb::clock_gen;
+
+    var o_tx_d1: logic;
+    var o_tx_d2: logic;
+
+    let i_inphase_data   : signed logic<13> = 13'b1100101011011;
+    let i_quadrature_data: signed logic<13> = 13'b0011010100100;
+    var i_clk_en         : logic           ;
+
+    inst ddr_transmitter: AT86RF215DDRTransmitter (
+        o_tx_d1               ,
+        o_tx_d2               ,
+        i_tx_clk         : clk,
+        i_inphase_data        ,
+        i_quadrature_data     ,
+        i_clk_en              ,
+    );
+
+    initial {
+        i_clk_en = 1;
+        clk.next();
+        i_clk_en = 0;
+
+        $assert({o_tx_d2, o_tx_d1} == 2'b10);
+
+        for i in 0..6 {
+            clk.next();
+            let expected: logic<2> = {i_inphase_data[12 - i * 2], i_inphase_data[11 - i * 2]};
+            $assert({o_tx_d2, o_tx_d1} == expected);
+        }
+
+        clk.next();
+        $assert({o_tx_d2, o_tx_d1} == {i_inphase_data[0], 1'b0});
+
+        clk.next();
+        $assert({o_tx_d2, o_tx_d1} == 2'b01);
+
+        for i in 0..6 {
+            clk.next();
+            let expected: logic<2> = {i_quadrature_data[12 - i * 2], i_quadrature_data[11 - i * 2]};
+            $assert({o_tx_d2, o_tx_d1} == expected);
+        }
+
+        clk.next();
+        $assert({o_tx_d2, o_tx_d1} == {i_quadrature_data[0], 1'b0});
+    }
+}
