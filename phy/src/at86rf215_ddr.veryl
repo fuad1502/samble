@@ -70,3 +70,32 @@ module AT86RF215DDRReceiver #(
 
     assign o_clk_en = state == SyncState::Synchronized && counter == 15;
 }
+
+module AT86RF215DDRTransmitter (
+    o_tx_d1          : output logic           ,
+    o_tx_d2          : output logic           ,
+    i_tx_clk         : input  clock           ,
+    i_inphase_data   : input  signed logic<13>,
+    i_quadrature_data: input  signed logic<13>,
+    i_clk_en         : input  logic           ,
+) {
+    var iq_data: logic<32>;
+    var counter: logic<16>;
+
+    always_ff {
+        if counter == 15 {
+            counter = 0;
+        } else {
+            counter += 1;
+        }
+
+        if i_clk_en {
+            iq_data = {2'b10, i_inphase_data, 1'b0, 2'b01, i_quadrature_data, 1'b0};
+        } else {
+            iq_data = iq_data << 2;
+        }
+    }
+
+    assign o_tx_d2 = iq_data[31];
+    assign o_tx_d1 = iq_data[30];
+}
