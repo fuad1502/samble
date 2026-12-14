@@ -1,0 +1,72 @@
+module AT86RF215DDRReceiver #(
+    param ValidCount: i32 = 2,
+) (
+    i_rx_d1          : input  logic           ,
+    i_rx_d2          : input  logic           ,
+    i_rx_clk         : input  clock           ,
+    o_inphase_data   : output signed logic<13>,
+    o_quadrature_data: output signed logic<13>,
+    o_clk_en         : output logic           ,
+) {
+    enum SyncState {
+        NotSynchronized,
+        Synchronizing,
+        Synchronized,
+    }
+
+    var iq_data: logic    <32>                    ;
+    var state  : SyncState                        ;
+    var counter: logic    <$clog2(16)>            ;
+    var valid  : logic    <$clog2(ValidCount + 1)>;
+
+    always_ff {
+        iq_data[1:0] = {i_rx_d2, i_rx_d1};
+        for i in 1..16 {
+            iq_data[i * 2]     = iq_data[i * 2 - 2];
+            iq_data[i * 2 + 1] = iq_data[i * 2 - 1];
+        }
+    }
+
+    always_ff {
+        case state {
+            SyncState::NotSynchronized: {
+                if iq_data[31:30] == 'b10 && iq_data[15:14] == 'b01 {
+                    state   = SyncState::Synchronizing;
+                    counter = 0;
+                    valid   = 1;
+                }
+            }
+            SyncState::Synchronizing: {
+                if counter == 15 {
+                    counter = 0;
+                    if iq_data[31:30] == 'b10 && iq_data[15:14] == 'b01 {
+                        if valid == ValidCount - 1 {
+                            state = SyncState::Synchronized;
+                        } else {
+                            valid += 1;
+                        }
+                    } else {
+                        state = SyncState::NotSynchronized;
+                    }
+                } else {
+                    counter += 1;
+                }
+            }
+            SyncState::Synchronized: {
+                if counter == 15 {
+                    counter = 0;
+                    if iq_data[31:30] == 'b10 && iq_data[15:14] == 'b01 {
+                        o_inphase_data    = iq_data[29:17];
+                        o_quadrature_data = iq_data[13:1];
+                    } else {
+                        state = SyncState::NotSynchronized;
+                    }
+                } else {
+                    counter += 1;
+                }
+            }
+        }
+    }
+
+    assign o_clk_en = state == SyncState::Synchronized && counter == 15;
+}
