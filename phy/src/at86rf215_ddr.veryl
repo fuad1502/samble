@@ -149,3 +149,88 @@ module ddr_tx_test {
         $assert({o_tx_d2, o_tx_d1} == {i_quadrature_data[0], 1'b0});
     }
 }
+
+#[test(ddr_rx_test)]
+module ddr_rx_test {
+    inst clk: $tb::clock_gen;
+    var rng: $tb::random::<i32>;
+
+    const valid_count: u32 = 2;
+    const check_count: u32 = 3;
+
+    var i_inphase_data_arr   : signed logic<13> [valid_count + 1 + check_count];
+    var i_quadrature_data_arr: signed logic<13> [valid_count + 1 + check_count];
+
+    var o_tx_d1          : logic           ;
+    var o_tx_d2          : logic           ;
+    var i_inphase_data   : signed logic<13>;
+    var i_quadrature_data: signed logic<13>;
+    var i_clk_en         : logic           ;
+
+    inst ddr_transmitter: AT86RF215DDRTransmitter (
+        o_tx_d1               ,
+        o_tx_d2               ,
+        i_tx_clk         : clk,
+        i_inphase_data        ,
+        i_quadrature_data     ,
+        i_clk_en              ,
+    );
+
+    var o_inphase_data   : signed logic<13>;
+    var o_quadrature_data: signed logic<13>;
+    var o_clk_en         ;
+
+    inst ddr_receiver: AT86RF215DDRReceiver #(
+        ValidCount: valid_count,
+    ) (
+        i_rx_d1          : o_tx_d1,
+        i_rx_d2          : o_tx_d2,
+        i_rx_clk         : clk    ,
+        o_inphase_data            ,
+        o_quadrature_data         ,
+        o_clk_en                  ,
+    );
+
+    var arr_idx: i32;
+
+    initial {
+        for i in 0..(valid_count + 1 + check_count) {
+            i_inphase_data_arr[i]    = rng.get() as 13;
+            i_quadrature_data_arr[i] = rng.get() as 13;
+        }
+
+        arr_idx = 0;
+
+        for _ in 0..(valid_count + 1) {
+            i_clk_en          =  1;
+            i_inphase_data    =  i_inphase_data_arr[arr_idx];
+            i_quadrature_data =  i_quadrature_data_arr[arr_idx];
+            arr_idx           += 1;
+            clk.next();
+            $assert(!o_clk_en);
+            i_clk_en = 0;
+
+            for _ in 0..15 {
+                clk.next();
+                $assert(!o_clk_en);
+            }
+        }
+
+        for _ in 0..check_count {
+            i_clk_en          =  1;
+            i_inphase_data    =  i_inphase_data_arr[arr_idx];
+            i_quadrature_data =  i_quadrature_data_arr[arr_idx];
+            arr_idx           += 1;
+            clk.next();
+            $assert(o_clk_en);
+            i_clk_en = 0;
+
+            for _ in 0..15 {
+                clk.next();
+                $assert(o_inphase_data == i_inphase_data_arr[arr_idx - 2]);
+                $assert(o_quadrature_data == i_quadrature_data_arr[arr_idx - 2]);
+                $assert(!o_clk_en);
+            }
+        }
+    }
+}
