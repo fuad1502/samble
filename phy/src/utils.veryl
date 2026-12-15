@@ -237,3 +237,75 @@ module FirGeneric #(
 
     assign o_d = (sums[N - 1] >>> Fractions) as Width;
 }
+
+module MultibitSynchronizer #(
+    param Width: u32 = 26,
+) (
+    i_data  : input  'a logic<Width>,
+    i_clk_en: input  'a logic       ,
+    o_data  : output 'b logic<Width>,
+    i_clk_a : input  'a clock       ,
+    i_clk_b : input  'b clock       ,
+) {
+    var data_a: 'a logic<Width>;
+    var data_b: 'b logic<Width>;
+
+    // TODO: Figure out how to make this target independent
+    var req_a: 'a logic;
+    #[sv("ASYNC_REG=\"TRUE\"")]
+    var req_b_cdc: 'b logic;
+    #[sv("ASYNC_REG=\"TRUE\"")]
+    var req_b: 'b logic;
+
+    // TODO: Figure out how to make this target independent
+    var ack_b: 'b logic;
+    #[sv("ASYNC_REG=\"TRUE\"")]
+    var ack_a_cdc: 'a logic;
+    #[sv("ASYNC_REG=\"TRUE\"")]
+    var ack_a: 'a logic;
+
+    always_ff (i_clk_a) {
+        if i_clk_en && !req_a && !ack_a {
+            req_a  = 1;
+            data_a = i_data;
+        } else if ack_a {
+            req_a = 0;
+        }
+    }
+
+    // REQ synchronizer ('a -> 'b)
+    unsafe (cdc) {
+        always_ff (i_clk_b) {
+            req_b_cdc = req_a;
+        }
+    }
+    always_ff (i_clk_b) {
+        req_b = req_b_cdc;
+    }
+
+    // Cross data ('a -> 'b)
+    unsafe (cdc) {
+        always_ff (i_clk_b) {
+            if req_b && !ack_b {
+                data_b = data_a;
+            }
+        }
+    }
+
+    // Generate ACK
+    always_ff (i_clk_b) {
+        ack_b = req_b;
+    }
+
+    // ACK synchronizer ('b -> 'a)
+    unsafe (cdc) {
+        always_ff (i_clk_a) {
+            ack_a_cdc = ack_b;
+        }
+    }
+    always_ff (i_clk_a) {
+        ack_a = ack_a_cdc;
+    }
+
+    assign o_data = data_b;
+}
