@@ -12,4 +12,4 @@ phy_config.toml
 
 # Jinja artifacts
 phy_config.veryl
-top_emul.veryl
+iq_emulator.veryl

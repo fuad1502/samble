@@ -14,10 +14,17 @@ class BlePhy(LiteXModule):
     def __init__(
         self,
         platform,
+        data_width=13,
         sys_clk_freq=100e6,
         iq_sample_rate=20e6,
         buffer_depth: int = 1020,
+        use_emulator: bool = True,
     ):
+        # Input signals
+        self.i_inphase = Signal(max=2**data_width - 1)
+        self.i_quadrature = Signal(max=2**data_width - 1)
+
+        # Add SystemVerilog sources
         verilator_file = (
             Path(__file__).resolve().parent / ".." / "phy" / "ble_phy.f"
         )
@@ -140,8 +147,22 @@ class BlePhy(LiteXModule):
         clk_en = ClockEnable(period=int(sys_clk_freq / iq_sample_rate))
         self.submodules += clk_en  # pyright: ignore[reportOperatorIssue]
 
+        # Emulator
+        if use_emulator:
+            self.specials += Instance(  # pyright: ignore[reportOperatorIssue]
+                "ble_phy_IQEmulator",
+                o_o_inphase=self.i_inphase,
+                o_o_quadrature=self.i_quadrature,
+                i_i_clk=ClockSignal("sys"),
+                i_i_rst=~ResetSignal("sys"),
+                i_i_clk_en=clk_en.ce,
+            )
+
+        # BLE PHY Top
         self.specials += Instance(  # pyright: ignore[reportOperatorIssue]
-            "ble_phy_TopEmul",
+            "ble_phy_Top",
+            i_i_inphase=self.i_inphase,
+            i_i_quadrature=self.i_quadrature,
             i_i_aa=self.aa.storage,
             i_i_ch_idx=self.ch_idx.storage,
             i_i_abort=self.abort.storage,

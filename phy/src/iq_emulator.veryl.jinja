@@ -1,0 +1,41 @@
+import BleConst::*;
+import PhyConfig::*;
+
+module IQEmulator #(
+    param Width: u32 = WIDTH,
+) (
+    o_inphase   : output signed logic<Width>,
+    o_quadrature: output signed logic<Width>,
+    i_clk       : input  clock              ,
+    i_rst       : input  reset              ,
+    i_clk_en    : input  logic              ,
+) {
+    const inphase_data   : signed logic<Width> [{{emulator.npy_file_path | size}}] = '{
+    {%- for data in calculate_inphase_data(emulator.npy_file_path) %}
+        {{ data | to_fixed(width, width - 2) }},
+    {%- endfor %}
+    };
+
+    const quadrature_data: signed logic<Width> [{{emulator.npy_file_path | size}}] = '{
+    {%- for data in calculate_quadrature_data(emulator.npy_file_path) %}
+        {{ data | to_fixed(width, width - 2) }},
+    {%- endfor %}
+    };
+
+    var counter: logic<$clog2({{emulator.npy_file_path | size}})>;
+
+    always_ff {
+        if_reset {
+            counter = 0;
+        } else if i_clk_en {
+            if counter == {{emulator.npy_file_path | size}} - 1 {
+                counter = 0;
+            } else {
+                counter += 1;
+            }
+        }
+    }
+
+    assign o_inphase    = inphase_data[counter];
+    assign o_quadrature = quadrature_data[counter];
+}

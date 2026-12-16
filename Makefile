@@ -79,7 +79,7 @@ clean:
 	-@$(MAKE) -C soc/app BUILD_DIR=../build/tul_pynq_z2 clean
 	-@rm -rf soc/build
 	-@rm -f soc/vivado.*
-	-@rm -f phy/phy_config.veryl phy/top_emul.veryl
+	-@rm -f phy/src/phy_config.veryl phy/src/iq_emulator.veryl
 	-@cd phy && veryl clean
 	-@cd phy/test_bench && cargo clean
 	-@cd phy/configurator && cargo clean

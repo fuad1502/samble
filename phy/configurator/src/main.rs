@@ -189,12 +189,12 @@ fn main() {
     let mut veryl_template_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     veryl_template_path.pop();
     veryl_template_path.push("src");
-    veryl_template_path.push("top_emul.veryl.jinja");
+    veryl_template_path.push("iq_emulator.veryl.jinja");
 
     let mut veryl_output_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     veryl_output_path.pop();
     veryl_output_path.push("src");
-    veryl_output_path.push("top_emul.veryl");
+    veryl_output_path.push("iq_emulator.veryl");
 
     let top_emul = generate_top_emul(&config_toml_path, &veryl_template_path).unwrap();
 
