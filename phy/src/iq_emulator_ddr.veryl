@@ -1,0 +1,46 @@
+import BleConst::*;
+import PhyConfig::*;
+
+module IQEmulatorDDR #(
+    param Width: u32 = WIDTH,
+) (
+    o_d1     : output 'ddr logic,
+    o_d2     : output 'ddr logic,
+    i_clk_ddr: input  'ddr clock,
+    i_clk    : input       clock,
+    i_rst    : input       reset,
+    // TODO: derive i_clk_en from DDR o_clk_en
+    i_clk_en: input logic,
+) {
+    var inphase   : signed logic<Width>;
+    var quadrature: signed logic<Width>;
+
+    inst iq_emulator: IQEmulator (
+        o_inphase   : inphase   ,
+        o_quadrature: quadrature,
+        i_clk                   ,
+        i_rst                   ,
+        i_clk_en                ,
+    );
+
+    var ddr_inphase   : 'ddr signed logic<Width>;
+    var ddr_quadrature: 'ddr signed logic<Width>;
+
+    inst sync: MultibitSynchronizer (
+        i_data  : {inphase, quadrature},
+        i_clk_en                               ,
+        o_data  : {ddr_inphase, ddr_quadrature},
+        o_clk_en: _                            ,
+        i_clk_a : i_clk                        ,
+        i_clk_b : i_clk_ddr                    ,
+    );
+
+    inst ddr_tx: AT86RF215DDRTransmitter (
+        o_tx_d1          : o_d1          ,
+        o_tx_d2          : o_d2          ,
+        i_tx_clk         : i_clk_ddr     ,
+        i_inphase_data   : ddr_inphase   ,
+        i_quadrature_data: ddr_quadrature,
+        o_clk_en         : _             ,
+    );
+}
