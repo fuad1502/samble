@@ -23,11 +23,26 @@ module IQEmulatorDDR #(
         i_clk_en                ,
     );
 
-    var ddr_inphase   : 'ddr signed logic<Width>;
-    var ddr_quadrature: 'ddr signed logic<Width>;
+    var i_inphase   : signed logic<13>;
+    var i_quadrature: signed logic<13>;
 
-    inst sync: MultibitSynchronizer (
-        i_data  : {inphase, quadrature},
+    always_comb {
+        if Width <= 13 {
+            i_inphase    = {inphase, 1'b0 repeat (13 - Width)};
+            i_quadrature = {quadrature, 1'b0 repeat (13 - Width)};
+        } else {
+            i_inphase    = inphase[msb-:13];
+            i_quadrature = quadrature[msb-:13];
+        }
+    }
+
+    var ddr_inphase   : 'ddr signed logic<13>;
+    var ddr_quadrature: 'ddr signed logic<13>;
+
+    inst sync: MultibitSynchronizer #(
+        Width: 26,
+    ) (
+        i_data  : {i_inphase, i_quadrature},
         i_clk_en                               ,
         o_data  : {ddr_inphase, ddr_quadrature},
         o_clk_en: _                            ,
