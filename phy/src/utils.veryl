@@ -244,6 +244,7 @@ module MultibitSynchronizer #(
     i_data  : input  'a logic<Width>,
     i_clk_en: input  'a logic       ,
     o_data  : output 'b logic<Width>,
+    o_clk_en: output 'b logic       ,
     i_clk_a : input  'a clock       ,
     i_clk_b : input  'b clock       ,
 ) {
@@ -307,5 +308,6 @@ module MultibitSynchronizer #(
         ack_a = ack_a_cdc;
     }
 
-    assign o_data = data_b;
+    assign o_data   = data_b;
+    assign o_clk_en = req_b && !ack_b;
 }

@@ -1,0 +1,79 @@
+import BleConst::*;
+import PhyConfig::*;
+
+module TopDdr #(
+    param Width          : u32 = WIDTH                          ,
+    param MaxReceiveCount: u32 = MAX_RECEIVE_COUNT              ,
+    param BufferDepth    : u32 = MaxReceiveCount * PDU_MAX_BYTES,
+) (
+    i_d1           : input  'a logic                           ,
+    i_d2           : input  'a logic                           ,
+    i_ddr_clk      : input  'a clock                           ,
+    i_aa           : input     logic<AA_LEN>                   ,
+    i_ch_idx       : input     logic<CH_IDX_LEN>               ,
+    i_abort        : input     logic                           ,
+    o_header       : output    logic<PDU_HEADER_LEN>           ,
+    o_timestamp    : output    logic<TIMESTAMP_WIDTH>          ,
+    o_aa           : output    logic<AA_LEN>                   ,
+    o_ch_idx       : output    logic<CH_IDX_LEN>               ,
+    o_valid        : output    logic                           ,
+    o_pdu_len      : output    logic<$clog2(PDU_MAX_BYTES + 1)>,
+    o_header_detect: output    logic                           ,
+    o_pdu_detect   : output    logic                           ,
+    i_buf_read_ptr : input     logic<$clog2(BufferDepth)>      ,
+    o_buf_read_data: output    logic<8>                        ,
+    o_buf_head_ptr : output    logic<$clog2(BufferDepth)>      ,
+    i_buf_pop      : input     logic                           ,
+    i_clk          : input     clock                           ,
+    i_rst          : input     reset                           ,
+) {
+    var ddr_inphase   : 'a signed logic<Width>;
+    var ddr_quadrature: 'a signed logic<Width>;
+    var ddr_clk_en    : 'a logic              ;
+
+    // TODO: Assert Width == 13
+    inst ddr_rx: AT86RF215DDRReceiver (
+        i_rx_d1          : i_d1          ,
+        i_rx_d2          : i_d2          ,
+        i_rx_clk         : i_ddr_clk     ,
+        o_inphase_data   : ddr_inphase   ,
+        o_quadrature_data: ddr_quadrature,
+        o_clk_en         : ddr_clk_en    ,
+    );
+
+    var inphase   : signed logic<Width>;
+    var quadrature: signed logic<Width>;
+    var top_clk_en: logic              ;
+
+    inst sync: MultibitSynchronizer (
+        i_data  : {ddr_inphase, ddr_quadrature},
+        i_clk_en: ddr_clk_en                   ,
+        o_data  : {inphase, quadrature},
+        o_clk_en: top_clk_en                   ,
+        i_clk_a : i_ddr_clk                    ,
+        i_clk_b : i_clk                        ,
+    );
+
+    inst top: Top (
+        i_inphase      : inphase   ,
+        i_quadrature   : quadrature,
+        i_aa                       ,
+        i_ch_idx                   ,
+        i_abort                    ,
+        o_header                   ,
+        o_timestamp                ,
+        o_aa                       ,
+        o_ch_idx                   ,
+        o_valid                    ,
+        o_pdu_len                  ,
+        o_header_detect            ,
+        o_pdu_detect               ,
+        i_buf_read_ptr             ,
+        o_buf_read_data            ,
+        o_buf_head_ptr             ,
+        i_buf_pop                  ,
+        i_clk                      ,
+        i_rst                      ,
+        i_clk_en       : top_clk_en,
+    );
+}
