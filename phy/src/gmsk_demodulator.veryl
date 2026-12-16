@@ -192,6 +192,7 @@ module test_atan {
 
 #[test(test_demod)]
 module test_demod {
+    // TODO: Check why this test fails when Width == 13
     // TODO: Remove this component! Change to Demod verification model.
     var utils: $comp::utils::<WIDTH>;
 
