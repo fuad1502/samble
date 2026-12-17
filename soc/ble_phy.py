@@ -16,13 +16,28 @@ class BlePhy(LiteXModule):
         platform,
         data_width=13,
         sys_clk_freq=100e6,
+        ddr_clk_freq=100e6,
         iq_sample_rate=20e6,
         buffer_depth: int = 1020,
+        use_ddr: bool = False,
         use_emulator: bool = True,
     ):
+        # Output signals
+        if use_ddr:
+            self.o_d1 = Signal()
+            self.o_d2 = Signal()
+        else:
+            self.o_inphase = Signal(2**data_width - 1)
+            self.o_quadrature = Signal(2**data_width - 1)
+
         # Input signals
-        self.i_inphase = Signal(max=2**data_width - 1)
-        self.i_quadrature = Signal(max=2**data_width - 1)
+        if use_ddr:
+            self.i_d1 = Signal()
+            self.i_d2 = Signal()
+            self.i_clk_ddr = Signal()
+        else:
+            self.i_inphase = Signal(2**data_width - 1)
+            self.i_quadrature = Signal(2**data_width - 1)
 
         # Add SystemVerilog sources
         verilator_file = (
@@ -144,41 +159,92 @@ class BlePhy(LiteXModule):
         self.ev.finalize()
 
         # Clock enable
-        clk_en = ClockEnable(period=int(sys_clk_freq / iq_sample_rate))
+        if use_ddr:
+            period = 16 * sys_clk_freq / ddr_clk_freq
+        else:
+            period = sys_clk_freq / iq_sample_rate
+        clk_en = ClockEnable(period=int(period))
         self.submodules += clk_en  # pyright: ignore[reportOperatorIssue]
 
         # Emulator
-        if use_emulator:
+        if use_emulator and use_ddr:
+            self.specials += Instance(  # pyright: ignore[reportOperatorIssue]
+                "ble_phy_IQEmulatorDDR",
+                o_o_d1=self.o_d1,
+                o_o_d2=self.o_d2,
+                i_i_clk_ddr=self.i_clk_ddr,
+                i_i_clk=ClockSignal("sys"),
+                i_i_rst=~ResetSignal("sys"),
+                i_i_clk_en=clk_en.ce,
+            )
+        elif use_emulator:
             self.specials += Instance(  # pyright: ignore[reportOperatorIssue]
                 "ble_phy_IQEmulator",
-                o_o_inphase=self.i_inphase,
-                o_o_quadrature=self.i_quadrature,
+                o_o_inphase=self.o_inphase,
+                o_o_quadrature=self.o_quadrature,
                 i_i_clk=ClockSignal("sys"),
                 i_i_rst=~ResetSignal("sys"),
                 i_i_clk_en=clk_en.ce,
             )
 
+        if use_ddr:
+            self.comb += self.i_clk_ddr.eq(
+                ClockSignal("sys")
+            )  # pyright: ignore[reportOperatorIssue]
+            self.comb += self.i_d1.eq(self.o_d1)
+            self.comb += self.i_d2.eq(self.o_d2)
+        else:
+            self.comb += self.i_inphase.eq(
+                self.o_inphase
+            )  # pyright: ignore[reportOperatorIssue]
+            self.comb += self.i_quadrature.eq(self.o_quadrature)
+
         # BLE PHY Top
-        self.specials += Instance(  # pyright: ignore[reportOperatorIssue]
-            "ble_phy_Top",
-            i_i_inphase=self.i_inphase,
-            i_i_quadrature=self.i_quadrature,
-            i_i_aa=self.aa.storage,
-            i_i_ch_idx=self.ch_idx.storage,
-            i_i_abort=self.abort.storage,
-            o_o_header=self.rx_header.status,
-            o_o_timestamp=self.rx_timestamp.status,
-            o_o_aa=self.rx_aa.status,
-            o_o_ch_idx=self.rx_metadata.fields.ch_idx,  # pyright: ignore[reportAttributeAccessIssue]
-            o_o_valid=self.rx_metadata.fields.valid,  # pyright: ignore[reportAttributeAccessIssue]
-            o_o_pdu_len=self.rx_metadata.fields.pdu_len,  # pyright: ignore[reportAttributeAccessIssue]
-            o_o_header_detect=self.ev.header_detect.trigger,
-            o_o_pdu_detect=self.ev.pdu_detect.trigger,
-            i_i_buf_read_ptr=self.rx_payload_buf_ptr.storage,
-            o_o_buf_read_data=self.rx_payload_buf_data.status,
-            o_o_buf_head_ptr=self.rx_payload_buf_head_ptr.status,
-            i_i_buf_pop=self.rx_payload_buf_pop.wr_stb,
-            i_i_clk=ClockSignal("sys"),
-            i_i_rst=~ResetSignal("sys"),
-            i_i_clk_en=clk_en.ce,
-        )
+        if use_ddr:
+            self.specials += Instance(  # pyright: ignore[reportOperatorIssue]
+                "ble_phy_TopDDR",
+                i_i_d1=self.i_d1,
+                i_i_d2=self.i_d2,
+                i_i_clk_ddr=self.i_clk_ddr,
+                i_i_aa=self.aa.storage,
+                i_i_ch_idx=self.ch_idx.storage,
+                i_i_abort=self.abort.storage,
+                o_o_header=self.rx_header.status,
+                o_o_timestamp=self.rx_timestamp.status,
+                o_o_aa=self.rx_aa.status,
+                o_o_ch_idx=self.rx_metadata.fields.ch_idx,  # pyright: ignore[reportAttributeAccessIssue]
+                o_o_valid=self.rx_metadata.fields.valid,  # pyright: ignore[reportAttributeAccessIssue]
+                o_o_pdu_len=self.rx_metadata.fields.pdu_len,  # pyright: ignore[reportAttributeAccessIssue]
+                o_o_header_detect=self.ev.header_detect.trigger,
+                o_o_pdu_detect=self.ev.pdu_detect.trigger,
+                i_i_buf_read_ptr=self.rx_payload_buf_ptr.storage,
+                o_o_buf_read_data=self.rx_payload_buf_data.status,
+                o_o_buf_head_ptr=self.rx_payload_buf_head_ptr.status,
+                i_i_buf_pop=self.rx_payload_buf_pop.wr_stb,
+                i_i_clk=ClockSignal("sys"),
+                i_i_rst=~ResetSignal("sys"),
+            )
+        else:
+            self.specials += Instance(  # pyright: ignore[reportOperatorIssue]
+                "ble_phy_Top",
+                i_i_inphase=self.i_inphase,
+                i_i_quadrature=self.i_quadrature,
+                i_i_aa=self.aa.storage,
+                i_i_ch_idx=self.ch_idx.storage,
+                i_i_abort=self.abort.storage,
+                o_o_header=self.rx_header.status,
+                o_o_timestamp=self.rx_timestamp.status,
+                o_o_aa=self.rx_aa.status,
+                o_o_ch_idx=self.rx_metadata.fields.ch_idx,  # pyright: ignore[reportAttributeAccessIssue]
+                o_o_valid=self.rx_metadata.fields.valid,  # pyright: ignore[reportAttributeAccessIssue]
+                o_o_pdu_len=self.rx_metadata.fields.pdu_len,  # pyright: ignore[reportAttributeAccessIssue]
+                o_o_header_detect=self.ev.header_detect.trigger,
+                o_o_pdu_detect=self.ev.pdu_detect.trigger,
+                i_i_buf_read_ptr=self.rx_payload_buf_ptr.storage,
+                o_o_buf_read_data=self.rx_payload_buf_data.status,
+                o_o_buf_head_ptr=self.rx_payload_buf_head_ptr.status,
+                i_i_buf_pop=self.rx_payload_buf_pop.wr_stb,
+                i_i_clk=ClockSignal("sys"),
+                i_i_rst=~ResetSignal("sys"),
+                i_i_clk_en=clk_en.ce,
+            )
