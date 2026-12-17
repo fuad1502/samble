@@ -1,14 +1,14 @@
 import BleConst::*;
 import PhyConfig::*;
 
-module TopDdr #(
+module TopDDR #(
     param Width          : u32 = WIDTH                          ,
     param MaxReceiveCount: u32 = MAX_RECEIVE_COUNT              ,
     param BufferDepth    : u32 = MaxReceiveCount * PDU_MAX_BYTES,
 ) (
     i_d1           : input  'ddr logic                           ,
     i_d2           : input  'ddr logic                           ,
-    i_ddr_clk      : input  'ddr clock                           ,
+    i_clk_ddr      : input  'ddr clock                           ,
     i_aa           : input       logic<AA_LEN>                   ,
     i_ch_idx       : input       logic<CH_IDX_LEN>               ,
     i_abort        : input       logic                           ,
@@ -34,7 +34,7 @@ module TopDdr #(
     inst ddr_rx: AT86RF215DDRReceiver (
         i_rx_d1          : i_d1          ,
         i_rx_d2          : i_d2          ,
-        i_rx_clk         : i_ddr_clk     ,
+        i_rx_clk         : i_clk_ddr     ,
         o_inphase_data   : ddr_inphase   ,
         o_quadrature_data: ddr_quadrature,
         o_clk_en         : ddr_clk_en    ,
@@ -51,21 +51,19 @@ module TopDdr #(
         i_clk_en: ddr_clk_en                   ,
         o_data  : {inphase, quadrature},
         o_clk_en: top_clk_en                   ,
-        i_clk_a : i_ddr_clk                    ,
+        i_clk_a : i_clk_ddr                    ,
         i_clk_b : i_clk                        ,
     );
 
     var i_inphase   : signed logic<Width>;
     var i_quadrature: signed logic<Width>;
 
-    always_comb {
-        if Width <= 13 {
-            i_inphase    = inphase[msb-:Width];
-            i_quadrature = quadrature[msb-:Width];
-        } else {
-            i_inphase    = {inphase, 1'b0 repeat (Width - 13)};
-            i_quadrature = {quadrature, 1'b0 repeat (Width - 13)};
-        }
+    if Width <= 13 :truc_exp_iq {
+        assign i_inphase    = inphase[msb-:Width];
+        assign i_quadrature = quadrature[msb-:Width];
+    } else {
+        assign i_inphase    = {inphase, 0 as (Width - 13)};
+        assign i_quadrature = {quadrature, 0 as (Width - 13)};
     }
 
     inst top: Top (

@@ -26,14 +26,15 @@ module IQEmulatorDDR #(
     var i_inphase   : signed logic<13>;
     var i_quadrature: signed logic<13>;
 
-    always_comb {
-        if Width <= 13 {
-            i_inphase    = {inphase, 1'b0 repeat (13 - Width)};
-            i_quadrature = {quadrature, 1'b0 repeat (13 - Width)};
-        } else {
-            i_inphase    = inphase[msb-:13];
-            i_quadrature = quadrature[msb-:13];
-        }
+    if Width == 13 :trunc_exp_iq {
+        assign i_inphase    = inphase;
+        assign i_quadrature = quadrature;
+    } else if Width <: 13 {
+        assign i_inphase    = {inphase, 0 as (13 - Width)};
+        assign i_quadrature = {quadrature, 0 as (13 - Width)};
+    } else {
+        assign i_inphase    = inphase[msb-:13];
+        assign i_quadrature = quadrature[msb-:13];
     }
 
     var ddr_inphase   : 'ddr signed logic<13>;
