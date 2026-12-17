@@ -1,5 +1,6 @@
 import math
 from pathlib import Path
+from dataclasses import dataclass
 
 from clock_enable import ClockEnable
 
@@ -10,34 +11,45 @@ from litex.soc.doc.csr import EventManager, EventSourcePulse
 from litex.soc.interconnect.csr import *
 
 
+@dataclass
+class BlePhyPadDdr:
+    i_clk_ddr: ClockSignal
+    o_d1: Signal
+    o_d2: Signal
+    i_d1: Signal
+    i_d2: Signal
+
+
+@dataclass
+class BlePhyPad:
+    i_inphase: Signal
+    i_quadrature: Signal
+    o_inphase: Signal
+    o_quadrature: Signal
+
+
 class BlePhy(LiteXModule):
     def __init__(
         self,
         platform,
+        pads: BlePhyPad | BlePhyPadDdr,
         data_width=12,
         sys_clk_freq=100e6,
         ddr_clk_freq=100e6,
         iq_sample_rate=20e6,
         buffer_depth: int = 1020,
-        use_ddr: bool = False,
         use_emulator: bool = True,
     ):
-        # Output signals
-        if use_ddr:
-            self.o_d1 = Signal()
-            self.o_d2 = Signal()
+        if isinstance(pads, BlePhyPadDdr):
+            assert pads.o_d1.nbits == 1
+            assert pads.o_d2.nbits == 1
+            assert pads.i_d1.nbits == 1
+            assert pads.i_d2.nbits == 1
         else:
-            self.o_inphase = Signal(2**data_width - 1)
-            self.o_quadrature = Signal(2**data_width - 1)
-
-        # Input signals
-        if use_ddr:
-            self.i_d1 = Signal()
-            self.i_d2 = Signal()
-            self.i_clk_ddr = Signal()
-        else:
-            self.i_inphase = Signal(2**data_width - 1)
-            self.i_quadrature = Signal(2**data_width - 1)
+            assert pads.o_inphase.nbits == data_width
+            assert pads.o_quadrature.nbits == data_width
+            assert pads.i_inphase.nbits == data_width
+            assert pads.i_quadrature.nbits == data_width
 
         # Add SystemVerilog sources
         verilator_file = (
@@ -159,7 +171,7 @@ class BlePhy(LiteXModule):
         self.ev.finalize()
 
         # Clock enable
-        if use_ddr:
+        if isinstance(pads, BlePhyPadDdr):
             period = 16 * sys_clk_freq / ddr_clk_freq
         else:
             period = sys_clk_freq / iq_sample_rate
@@ -167,45 +179,33 @@ class BlePhy(LiteXModule):
         self.submodules += clk_en  # pyright: ignore[reportOperatorIssue]
 
         # Emulator
-        if use_emulator and use_ddr:
+        if use_emulator and isinstance(pads, BlePhyPadDdr):
             self.specials += Instance(  # pyright: ignore[reportOperatorIssue]
                 "ble_phy_IQEmulatorDDR",
-                o_o_d1=self.o_d1,
-                o_o_d2=self.o_d2,
-                i_i_clk_ddr=self.i_clk_ddr,
+                o_o_d1=pads.o_d1,
+                o_o_d2=pads.o_d2,
+                i_i_clk_ddr=pads.i_clk_ddr,
                 i_i_clk=ClockSignal("sys"),
                 i_i_rst=~ResetSignal("sys"),
                 i_i_clk_en=clk_en.ce,
             )
-        elif use_emulator:
+        elif use_emulator and isinstance(pads, BlePhyPad):
             self.specials += Instance(  # pyright: ignore[reportOperatorIssue]
                 "ble_phy_IQEmulator",
-                o_o_inphase=self.o_inphase,
-                o_o_quadrature=self.o_quadrature,
+                o_o_inphase=pads.o_inphase,
+                o_o_quadrature=pads.o_quadrature,
                 i_i_clk=ClockSignal("sys"),
                 i_i_rst=~ResetSignal("sys"),
                 i_i_clk_en=clk_en.ce,
             )
 
-        if use_ddr:
-            self.comb += self.i_clk_ddr.eq(
-                ClockSignal("sys")
-            )  # pyright: ignore[reportOperatorIssue]
-            self.comb += self.i_d1.eq(self.o_d1)
-            self.comb += self.i_d2.eq(self.o_d2)
-        else:
-            self.comb += self.i_inphase.eq(
-                self.o_inphase
-            )  # pyright: ignore[reportOperatorIssue]
-            self.comb += self.i_quadrature.eq(self.o_quadrature)
-
         # BLE PHY Top
-        if use_ddr:
+        if isinstance(pads, BlePhyPadDdr):
             self.specials += Instance(  # pyright: ignore[reportOperatorIssue]
                 "ble_phy_TopDDR",
-                i_i_d1=self.i_d1,
-                i_i_d2=self.i_d2,
-                i_i_clk_ddr=self.i_clk_ddr,
+                i_i_d1=pads.i_d1,
+                i_i_d2=pads.i_d2,
+                i_i_clk_ddr=pads.i_clk_ddr,
                 i_i_aa=self.aa.storage,
                 i_i_ch_idx=self.ch_idx.storage,
                 i_i_abort=self.abort.storage,
@@ -227,8 +227,8 @@ class BlePhy(LiteXModule):
         else:
             self.specials += Instance(  # pyright: ignore[reportOperatorIssue]
                 "ble_phy_Top",
-                i_i_inphase=self.i_inphase,
-                i_i_quadrature=self.i_quadrature,
+                i_i_inphase=pads.i_inphase,
+                i_i_quadrature=pads.i_quadrature,
                 i_i_aa=self.aa.storage,
                 i_i_ch_idx=self.ch_idx.storage,
                 i_i_abort=self.abort.storage,

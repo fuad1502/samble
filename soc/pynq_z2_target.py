@@ -22,7 +22,7 @@ from litex.soc.integration.soc import *
 from litex.soc.integration.builder import *
 from litex.soc.cores.led import LedChaser
 
-from ble_phy import BlePhy
+from ble_phy import BlePhy, BlePhyPad, BlePhyPadDdr
 from clock_enable import ClockEnable
 
 front_end_pmod = [
@@ -207,7 +207,15 @@ class _CRG(LiteXModule):
 
 
 class BaseSoC(SoCCore):
-    def __init__(self, sys_clk_freq=100e6, use_ps7_uart=True, **kwargs):
+    def __init__(
+        self,
+        use_ddr=True,
+        data_width=12,
+        sys_clk_freq=100e6,
+        ddr_clk_freq=100e6,
+        use_ps7_uart=True,
+        **kwargs,
+    ):
         platform = tul_pynq_z2.Platform()
 
         # CRG --------------------------------------------------------------------------------------
@@ -250,11 +258,48 @@ class BaseSoC(SoCCore):
                 i_EMIOUART1RIN=0,
             )
 
+        # BLE PHY Pad ------------------------------------------------------------------------------
+        if use_ddr:
+            i_clk_ddr = ClockSignal("sys")
+            assert ddr_clk_freq == sys_clk_freq
+            i_d1 = Signal()
+            i_d2 = Signal()
+            o_d1 = Signal()
+            o_d2 = Signal()
+            pads = BlePhyPadDdr(
+                i_clk_ddr=i_clk_ddr, i_d1=i_d1, i_d2=i_d2, o_d1=o_d1, o_d2=o_d2
+            )
+
+            # Enable loopback
+            self.comb += i_d1.eq(o_d1)  # pyright: ignore[reportOperatorIssue]
+            self.comb += i_d2.eq(o_d2)
+
+        else:
+            i_inphase = Signal(max=2**data_width - 1)
+            i_quadrature = Signal(max=2**data_width - 1)
+            o_inphase = Signal(max=2**data_width - 1)
+            o_quadrature = Signal(max=2**data_width - 1)
+            pads = BlePhyPad(
+                i_inphase=i_inphase,
+                i_quadrature=i_quadrature,
+                o_inphase=o_inphase,
+                o_quadrature=o_quadrature,
+            )
+
+            # Enable loopback
+            self.comb += i_inphase.eq(
+                o_inphase
+            )  # pyright: ignore[reportOperatorIssue]
+            self.comb += i_quadrature.eq(o_quadrature)
+
         # BLE PHY ----------------------------------------------------------------------------------
         self.submodules.ble_phy = (  # pyright: ignore[reportAttributeAccessIssue]
             BlePhy(
                 platform=platform,
+                pads=pads,
+                data_width=data_width,
                 sys_clk_freq=sys_clk_freq,
+                ddr_clk_freq=ddr_clk_freq,
                 iq_sample_rate=20e6,
             )
         )
