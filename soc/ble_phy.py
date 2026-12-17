@@ -14,7 +14,7 @@ class BlePhy(LiteXModule):
     def __init__(
         self,
         platform,
-        data_width=13,
+        data_width=12,
         sys_clk_freq=100e6,
         ddr_clk_freq=100e6,
         iq_sample_rate=20e6,
