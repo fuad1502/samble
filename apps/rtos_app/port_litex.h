@@ -24,7 +24,7 @@ extern "C" {
 /* Provided by the selected examples/<demo>.c. Called by main() before
  * the scheduler starts: creates tasks / queues / timers; must not
  * block. */
-void  app_main(void);
+void app_main(void);
 
 /* --------------------------------------------------------------------
  * UART
@@ -33,21 +33,21 @@ void  app_main(void);
 /* Polling TX / RX. Safe to call from any context, including before the
  * scheduler has started. Uses direct CSR access — does not depend on
  * FreeRTOS state. */
-void  litex_uart_poll_putc(char c);
-int   litex_uart_poll_getc_nonblock(void); /* -1 if no byte available */
+void litex_uart_poll_putc(char c);
+int litex_uart_poll_getc_nonblock(void); /* -1 if no byte available */
 
 /* Enable UART RX interrupts and route bytes into the internal stream
  * buffer. Call after vTaskStartScheduler() (or more precisely from a
  * task). Creates the stream buffer on first call. */
-void  litex_uart_rx_enable(void);
+void litex_uart_rx_enable(void);
 
 /* Task-side blocking read. Returns the next received byte, blocking
  * with FreeRTOS semantics (may suspend the caller). Only meaningful
  * after litex_uart_rx_enable(). */
-char  litex_uart_getc(void);
+char litex_uart_getc(void);
 
 /* Non-blocking, task-side. Returns -1 when no byte is ready. */
-int   litex_uart_getc_nonblock(void);
+int litex_uart_getc_nonblock(void);
 
 /* --------------------------------------------------------------------
  * Firmware shutdown / reboot helpers
@@ -55,11 +55,11 @@ int   litex_uart_getc_nonblock(void);
 
 /* Print the done marker and halt cleanly. Used by demos to signal to
  * the sim harness that the demo finished. */
-void  litex_done(void)  __attribute__((noreturn));
-void  litex_fail(const char *why) __attribute__((noreturn));
+void litex_done(void) __attribute__((noreturn));
+void litex_fail(const char *why) __attribute__((noreturn));
 
 /* Reset the SoC via the LiteX ctrl register (no-op if not wired). */
-void  litex_reboot(void);
+void litex_reboot(void);
 
 #ifdef __cplusplus
 }
