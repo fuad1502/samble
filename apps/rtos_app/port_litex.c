@@ -270,6 +270,8 @@ static void timer0_isr_handler(BaseType_t *pxHigherPriorityTaskWoken) {
  * pxCurrentTCB.
  * ------------------------------------------------------------------ */
 
+volatile uint8_t litex_isr_depth;
+
 void freertos_risc_v_application_interrupt_handler(void) {
   BaseType_t xHigher = pdFALSE;
   uint32_t pending = irq_pending() & irq_getmask();
@@ -277,6 +279,7 @@ void freertos_risc_v_application_interrupt_handler(void) {
   while (pending) {
     unsigned i = __builtin_ctz(pending);
     pending &= pending - 1;
+    litex_isr_depth += 1;
 
     if (i == TIMER0_INTERRUPT) {
       timer0_isr_handler(&xHigher);
@@ -291,6 +294,8 @@ void freertos_risc_v_application_interrupt_handler(void) {
        * live-lock on a misconfigured peripheral. */
       irq_setmask(irq_getmask() & ~(1u << i));
     }
+
+    litex_isr_depth -= 1;
   }
 
   if (xHigher != pdFALSE) {

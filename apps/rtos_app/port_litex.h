@@ -61,6 +61,11 @@ void litex_fail(const char *why) __attribute__((noreturn));
 /* Reset the SoC via the LiteX ctrl register (no-op if not wired). */
 void litex_reboot(void);
 
+/* --------------------------------------------------------------------
+ * ISR query helpers
+ * ------------------------------------------------------------------ */
+extern volatile uint8_t litex_isr_depth;
+
 #ifdef __cplusplus
 }
 #endif
