@@ -1,15 +1,3 @@
-/*
- * Boot entry for freertos-on-litex.
- *
- * Prints a banner, hands control to the selected demo's app_main() so
- * it can create tasks, then starts the scheduler. Should never return;
- * vTaskStartScheduler only comes back if it couldn't create the idle
- * task, which means the heap is too small.
- *
- * Copyright (c) 2026 EnjoyDigital <florent@enjoy-digital.fr>
- * SPDX-License-Identifier: BSD-2-Clause
- */
-
 #include <stdio.h>
 
 #include <generated/csr.h>
@@ -22,8 +10,6 @@
 
 #define FREERTOS_DEMO_NAME "blinky"
 
-/* Kept short enough to hit the iteration count inside a typical sim
- * timeout (see test/test_blinky.py). */
 #define BLINK_PERIOD_MS 200
 #define BLINK_ITERATIONS 8
 
