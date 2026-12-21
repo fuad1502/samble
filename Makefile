@@ -24,7 +24,7 @@ load-hw:
 # Build sim targets
 .PHONY: app
 app: soc
-	@$(MAKE) -C soc/app BUILD_DIR=../build/sim
+	@$(MAKE) -C apps/app BUILD_DIR=../../soc/build/sim
 
 .PHONY: soc
 soc: phy
@@ -37,7 +37,7 @@ bitstream: app-hw
 
 .PHONY: app-hw
 app-hw: soc-hw
-	@$(MAKE) -C soc/app BUILD_DIR=../build/tul_pynq_z2
+	@$(MAKE) -C apps/app BUILD_DIR=../../soc/build/tul_pynq_z2
 
 .PHONY: soc-hw
 soc-hw: phy
@@ -75,8 +75,8 @@ phy_test: phy
 
 .PHONY: clean
 clean:
-	-@$(MAKE) -C soc/app BUILD_DIR=../build/sim clean
-	-@$(MAKE) -C soc/app BUILD_DIR=../build/tul_pynq_z2 clean
+	-@$(MAKE) -C apps/app BUILD_DIR=../build/sim clean
+	-@$(MAKE) -C apps/app BUILD_DIR=../build/tul_pynq_z2 clean
 	-@rm -rf soc/build
 	-@rm -f soc/vivado.*
 	-@rm -f phy/src/phy_config.veryl phy/src/iq_emulator.veryl
