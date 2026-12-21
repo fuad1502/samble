@@ -136,7 +136,7 @@ NIMBLE_SRCS := \
 
 NIMBLE_OBJS := $(patsubst $(NIMBLE_DIR)/%.c,%.o,$(NIMBLE_SRCS))
 
-APP_OBJS := main.o
+APP_OBJS := main.o ble_app.o
 
 OBJECTS := $(APP_OBJS) $(RTOS_OBJS) $(NIMBLE_OBJS)
 OBJECTS := $(addprefix $(APP_BUILD_DIR)/,$(OBJECTS))
