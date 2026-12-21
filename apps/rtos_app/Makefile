@@ -12,7 +12,7 @@ include $(SOC_DIRECTORY)/software/common.mak
 
 # --- Paths -----------------------------------------------------------
 
-FW_DIR      := $(abspath .)
+APP_DIR     := $(abspath .)
 RTOS_DIR    := $(abspath third_party/FreeRTOS-Kernel)
 RTOS_PORT   := $(RTOS_DIR)/portable/GCC/RISC-V
 RTOS_MM     := $(RTOS_DIR)/portable/MemMang
@@ -22,7 +22,7 @@ NIMBLE_DIR  := $(abspath third_party/mynewt-nimble)
 
 RTOS_OBJS := \
     tasks.o queue.o list.o timers.o event_groups.o stream_buffer.o \
-    port.o portASM.o heap_4.o
+    port.o portASM.o heap_4.o port_litex.o crt0.o
 
 NIMBLE_PORTING_SRCS := \
 		$(NIMBLE_DIR)/porting/npl/freertos/src/nimble_port_freertos.c \
@@ -136,29 +136,36 @@ NIMBLE_SRCS := \
 
 NIMBLE_OBJS := $(patsubst $(NIMBLE_DIR)/%.c,%.o,$(NIMBLE_SRCS))
 
-FW_OBJS := main.o port_litex.o crt0.o
+APP_OBJS := main.o
 
-OBJECTS := $(FW_OBJS) $(RTOS_OBJS) $(NIMBLE_OBJS)
+OBJECTS := $(APP_OBJS) $(RTOS_OBJS) $(NIMBLE_OBJS)
 OBJECTS := $(addprefix $(APP_BUILD_DIR)/,$(OBJECTS))
 
-# Source lookup. FW_DIR must come first so our crt0.S beats LiteX's
-# CPU_DIRECTORY version.
-vpath %.c $(FW_DIR) $(EXAMPLE_DIR) \
+# Source lookup. The app's src/ must come before the LiteX BIOS directory so
+# our main.c beats LiteX's BIOS main.c. porting/litex_rtos/src must come before
+# the CPU directory so our crt0.S beats LiteX's version.
+vpath %.c $(APP_DIR)/src \
+          $(APP_DIR)/porting/litex_rtos/src \
           $(RTOS_DIR) $(RTOS_PORT) $(RTOS_MM) \
           $(NIMBLE_DIR) \
           $(BIOS_DIRECTORY) $(BIOS_DIRECTORY)/cmds $(CPU_DIRECTORY)
-vpath %.S $(FW_DIR) $(RTOS_PORT) \
+vpath %.S $(APP_DIR)/porting/litex_rtos/src \
+          $(RTOS_PORT) \
           $(BIOS_DIRECTORY) $(CPU_DIRECTORY)
 
 # --- Flags -----------------------------------------------------------
 
+APP_INC := \
+    -I$(APP_DIR)/include
+
 RTOS_INC := \
-    -I$(FW_DIR) \
+    -I$(APP_DIR)/config \
+		-I$(APP_DIR)/porting/litex_rtos/include \
     -I$(RTOS_DIR)/include \
     -I$(RTOS_PORT)
 
 NIMBLE_PORTING_INC := \
-		-I$(FW_DIR)/porting/nimble/include \
+		-I$(APP_DIR)/porting/nimble/include \
 		-I$(NIMBLE_DIR)/porting/nimble/include \
 		-I$(NIMBLE_DIR)/porting/npl/freertos/include \
 		-I$(NIMBLE_DIR)/nimble/include
@@ -187,7 +194,7 @@ NIMBLE_INC := \
 
 NIMBLE_DEFINES := -DNIMBLE_CFG_CONTROLLER=1 -DNIMBLE_NPL_OS_EXTRA_INCLUDE=\"npl_os_extra.h\"
 
-CFLAGS += $(RTOS_INC) $(NIMBLE_INC) $(NIMBLE_DEFINES)
+CFLAGS += $(APP_INC) $(RTOS_INC) $(NIMBLE_INC) $(NIMBLE_DEFINES)
 
 # The assembler must be able to find freertos_risc_v_chip_specific_extensions.h
 # (and portContext.h) when building portASM.S. CFLAGS is passed to $(AS)
