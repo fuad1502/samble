@@ -4,11 +4,15 @@ all: app bitstream
 .PHONY: test
 test: test_bench_test configurator_test phy_test
 
-SOC_ARGS ?= --integrated-rom-size=0x20000 --integrated-sram-size=0x10000
+SOC_ARGS ?= --integrated-rom-size=0x20000 --integrated-sram-size=0x20000
 
 .PHONY: run
 run: app
 	@cd soc && python3 sim_target.py $(SOC_ARGS) --integrated-rom-init=build/sim/app/app.bin
+
+.PHONY: run-rtos
+run-rtos: app-rtos
+	@cd soc && python3 sim_target.py $(SOC_ARGS) --integrated-rom-init=build/sim/rtos_app/rtos_app.bin
 
 .PHONY: run-hw
 run-hw:
@@ -26,6 +30,10 @@ load-hw:
 app: soc
 	@$(MAKE) -C apps/app BUILD_DIR=../../soc/build/sim
 
+.PHONY: app-rtos
+app-rtos: soc
+	@$(MAKE) -C apps/rtos_app BUILD_DIR=../../soc/build/sim
+
 .PHONY: soc
 soc: phy
 	@cd soc && python3 sim_target.py $(SOC_ARGS) --no-compile-gateware
@@ -35,9 +43,17 @@ soc: phy
 bitstream: app-hw
 	@cd soc && python3 pynq_z2_target.py $(SOC_ARGS) --integrated-rom-init=build/tul_pynq_z2/app/app.bin --build
 
+.PHONY: bitstream-rtos
+bitstream-rtos: app-hw-rtos
+	@cd soc && python3 pynq_z2_target.py $(SOC_ARGS) --integrated-rom-init=build/tul_pynq_z2/rtos_app/rtos_app.bin --build
+
 .PHONY: app-hw
 app-hw: soc-hw
 	@$(MAKE) -C apps/app BUILD_DIR=../../soc/build/tul_pynq_z2
+
+.PHONY: app-hw-rtos
+app-hw-rtos: soc-hw
+	@$(MAKE) -C apps/rtos_app BUILD_DIR=../../soc/build/tul_pynq_z2
 
 .PHONY: soc-hw
 soc-hw: phy
@@ -77,6 +93,7 @@ phy_test: phy
 clean:
 	-@$(MAKE) -C apps/app BUILD_DIR=../build/sim clean
 	-@$(MAKE) -C apps/app BUILD_DIR=../build/tul_pynq_z2 clean
+	-@$(MAKE) -C apps/rtos_app clean
 	-@rm -rf soc/build
 	-@rm -f soc/vivado.*
 	-@rm -f phy/src/phy_config.veryl phy/src/iq_emulator.veryl
