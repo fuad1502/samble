@@ -16,6 +16,7 @@ FW_DIR      := $(abspath .)
 RTOS_DIR    := $(abspath third_party/FreeRTOS-Kernel)
 RTOS_PORT   := $(RTOS_DIR)/portable/GCC/RISC-V
 RTOS_MM     := $(RTOS_DIR)/portable/MemMang
+NIMBLE_DIR  := $(abspath third_party/mynewt-nimble)
 
 # --- Sources ---------------------------------------------------------
 
@@ -23,15 +24,128 @@ RTOS_OBJS := \
     tasks.o queue.o list.o timers.o event_groups.o stream_buffer.o \
     port.o portASM.o heap_4.o
 
-FW_OBJS := main.o port_litex.o crt0.o
+NIMBLE_PORTING_SRCS := \
+		$(NIMBLE_DIR)/porting/npl/freertos/src/nimble_port_freertos.c \
+		$(NIMBLE_DIR)/porting/npl/freertos/src/npl_os_freertos.c \
+		$(NIMBLE_DIR)/porting/nimble/src/endian.c \
+		$(NIMBLE_DIR)/porting/nimble/src/mem.c \
+		$(NIMBLE_DIR)/porting/nimble/src/nimble_port.c \
+		$(NIMBLE_DIR)/porting/nimble/src/os_cputime.c \
+		$(NIMBLE_DIR)/porting/nimble/src/os_cputime_pwr2.c \
+		$(NIMBLE_DIR)/porting/nimble/src/os_mbuf.c \
+		$(NIMBLE_DIR)/porting/nimble/src/os_mempool.c \
+		$(NIMBLE_DIR)/porting/nimble/src/os_msys.c
 
-OBJECTS := $(FW_OBJS) $(RTOS_OBJS)
+NIMBLE_HOST_SRCS := \
+		$(NIMBLE_DIR)/nimble/host/src/ble_att.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_att_clt.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_att_cmd.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_att_svr.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_cs.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_dtm.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_eatt.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_eddystone.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_gap.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_gattc.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_gatts.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_gatts_lcl.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_adv.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_atomic.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_cfg.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_conn.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_flow.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_hci.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_hci_cmd.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_hci_evt.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_hci_util.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_id.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_log.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_mbuf.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_misc.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_mqueue.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_periodic_sync.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_pvcy.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_shutdown.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_startup.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_hs_stop.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_ibeacon.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_iso.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_l2cap.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_l2cap_coc.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_l2cap_sig.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_l2cap_sig_cmd.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_sm.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_sm_alg.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_sm_cmd.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_sm_lgcy.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_sm_sc.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_store.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_store_util.c \
+		$(NIMBLE_DIR)/nimble/host/src/ble_uuid.c \
+		$(NIMBLE_DIR)/nimble/host/store/config/src/ble_store_config.c \
+		$(NIMBLE_DIR)/nimble/host/store/config/src/ble_store_config_conf.c \
+		$(NIMBLE_DIR)/nimble/host/util/src/addr.c
+
+NIMBLE_TPT_SRCS := \
+		$(NIMBLE_DIR)/nimble/transport/src/monitor.c \
+		$(NIMBLE_DIR)/nimble/transport/src/rx_task.c \
+		$(NIMBLE_DIR)/nimble/transport/src/transport.c
+
+NIMBLE_CTRL_SRCS := \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_adv.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_conn.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_conn_hci.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_crypto.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_cs.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_cs_drbg.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_ctrl.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_dtm.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_hci.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_hci_ev.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_hci_supp_cmd.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_hci_vs.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_iso.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_iso_big.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_iso_big_sync.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_isoal.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_pdu.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_rand.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_resolv.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_rfmgmt.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_scan.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_scan_aux.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_sched.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_sync.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_trace.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_utils.c \
+		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_whitelist.c
+
+NIMBLE_DRV_SRCS := \
+# 		$(NIMBLE_DIR)/porting/nimble/src/hal_timer.c \
+# 		$(NIMBLE_DIR)/nimble/drivers/nrf52/src/ble_hw.c \
+# 		$(NIMBLE_DIR)/nimble/drivers/nrf52/src/ble_phy.c \
+
+NIMBLE_SRCS := \
+		 $(NIMBLE_PORTING_SRCS) \
+		 $(NIMBLE_HOST_SRCS) \
+		 $(NIMBLE_TPT_SRCS) \
+		 $(NIMBLE_CTRL_SRCS) \
+		 $(NIMBLE_DRV_SRCS)
+
+NIMBLE_OBJS := $(patsubst $(NIMBLE_DIR)/%.c,%.o,$(NIMBLE_SRCS))
+
+FW_OBJS := main.o port_litex.o freertos_riscv_additions.o crt0.o
+
+OBJECTS := $(FW_OBJS) $(RTOS_OBJS) $(NIMBLE_OBJS)
 OBJECTS := $(addprefix $(APP_BUILD_DIR)/,$(OBJECTS))
 
 # Source lookup. FW_DIR must come first so our crt0.S beats LiteX's
 # CPU_DIRECTORY version.
 vpath %.c $(FW_DIR) $(EXAMPLE_DIR) \
           $(RTOS_DIR) $(RTOS_PORT) $(RTOS_MM) \
+          $(NIMBLE_DIR) \
           $(BIOS_DIRECTORY) $(BIOS_DIRECTORY)/cmds $(CPU_DIRECTORY)
 vpath %.S $(FW_DIR) $(RTOS_PORT) \
           $(BIOS_DIRECTORY) $(CPU_DIRECTORY)
@@ -43,7 +157,40 @@ RTOS_INC := \
     -I$(RTOS_DIR)/include \
     -I$(RTOS_PORT)
 
-CFLAGS += $(RTOS_INC)
+NIMBLE_PORTING_INC := \
+		-I$(NIMBLE_DIR)/porting/nimble/include \
+		-I$(NIMBLE_DIR)/porting/npl/freertos/include \
+		-I$(NIMBLE_DIR)/nimble/include
+
+NIMBLE_HOST_INC := \
+		-I$(NIMBLE_DIR)/nimble/host/include \
+		-I$(NIMBLE_DIR)/nimble/host/src \
+		-I$(NIMBLE_DIR)/nimble/host/store/config/include \
+		-I$(NIMBLE_DIR)/nimble/host/store/config/src \
+		-I$(NIMBLE_DIR)/nimble/host/util/include \
+		-I$(NIMBLE_DIR)/nimble/host/util/src
+
+NIMBLE_TPT_INC := \
+		-I$(NIMBLE_DIR)/nimble/transport/include \
+		-I$(NIMBLE_DIR)/nimble/transport/src
+
+NIMBLE_CTRL_INC := \
+		-I$(NIMBLE_DIR)/nimble/controller/include \
+		-I$(NIMBLE_DIR)/nimble/controller/src
+
+NIMBLE_DRV_INC := \
+		# -I$(NIMBLE_DIR)/nimble/drivers/nrf5x/include/ble
+
+NIMBLE_INC := \
+		 $(NIMBLE_PORTING_INC) \
+		 $(NIMBLE_HOST_INC) \
+		 $(NIMBLE_TPT_INC) \
+		 $(NIMBLE_CTRL_INC) \
+
+NIMBLE_DEFINES := -DNIMBLE_CFG_CONTROLLER=1
+
+CFLAGS += -I$(FW_DIR)/include $(RTOS_INC) $(NIMBLE_INC) $(NIMBLE_DEFINES)
+CFLAGS += -include $(FW_DIR)/freertos_riscv_additions.h
 
 # The assembler must be able to find freertos_risc_v_chip_specific_extensions.h
 # (and portContext.h) when building portASM.S. CFLAGS is passed to $(AS)
