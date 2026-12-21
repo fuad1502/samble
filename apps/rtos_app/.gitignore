@@ -1,0 +1,6 @@
+# Bear artifacts
+compile_commands.json
+
+# Clangd
+.clangd
+.cache

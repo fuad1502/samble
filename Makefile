@@ -93,7 +93,8 @@ phy_test: phy
 clean:
 	-@$(MAKE) -C apps/app BUILD_DIR=../build/sim clean
 	-@$(MAKE) -C apps/app BUILD_DIR=../build/tul_pynq_z2 clean
-	-@$(MAKE) -C apps/rtos_app clean
+	-@$(MAKE) -C apps/rtos_app BUILD_DIR=../build/sim clean
+	-@$(MAKE) -C apps/rtos_app BUILD_DIR=../build/tul_pynq_z2 clean
 	-@rm -rf soc/build
 	-@rm -f soc/vivado.*
 	-@rm -f phy/src/phy_config.veryl phy/src/iq_emulator.veryl

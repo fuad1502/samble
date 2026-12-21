@@ -1,9 +1,5 @@
 # --- Inputs ----------------------------------------------------------
 
-# `clean` and `help` can run without a LiteX SoC build directory.
-NO_BUILDDIR_TARGETS := clean help
-
-ifeq ($(filter $(NO_BUILDDIR_TARGETS),$(MAKECMDGOALS)),)
 ifeq ($(BUILD_DIR),)
 $(error BUILD_DIR is not set. Point it at a litex_sim output directory)
 endif
@@ -13,7 +9,6 @@ APP_BUILD_DIR = $(BUILD_DIR)/rtos_app
 
 include $(BUILD_DIR)/software/include/generated/variables.mak
 include $(SOC_DIRECTORY)/software/common.mak
-endif
 
 # --- Paths -----------------------------------------------------------
 
@@ -57,10 +52,8 @@ ASFLAGS += $(RTOS_INC)
 
 # The LiteX CPU flags encode `-march=rv32i2p0_m`, which the gcc driver
 # doesn't map to a multilib directory. Override for the libgcc lookup.
-ifeq ($(filter $(NO_BUILDDIR_TARGETS),$(MAKECMDGOALS)),)
 TARGET_LIBGCC := $(shell $(TARGET_PREFIX)gcc -march=rv32im -mabi=ilp32 \
                      -print-libgcc-file-name)
-endif
 
 # FreeRTOS sources trigger a handful of pedantic warnings that aren't
 # worth fixing upstream. Silence them locally.
