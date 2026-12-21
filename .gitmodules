@@ -1,3 +1,6 @@
 [submodule "apps/rtos_app/third_party/FreeRTOS-Kernel"]
 	path = apps/rtos_app/third_party/FreeRTOS-Kernel
 	url = git@github.com:FreeRTOS/FreeRTOS-Kernel.git
+[submodule "apps/rtos_app/third_party/mynewt-nimble"]
+	path = apps/rtos_app/third_party/mynewt-nimble
+	url = git@github.com:apache/mynewt-nimble
