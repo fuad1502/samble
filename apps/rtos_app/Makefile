@@ -158,6 +158,7 @@ RTOS_INC := \
     -I$(RTOS_PORT)
 
 NIMBLE_PORTING_INC := \
+		-I$(FW_DIR)/porting/nimble/include \
 		-I$(NIMBLE_DIR)/porting/nimble/include \
 		-I$(NIMBLE_DIR)/porting/npl/freertos/include \
 		-I$(NIMBLE_DIR)/nimble/include
@@ -178,18 +179,15 @@ NIMBLE_CTRL_INC := \
 		-I$(NIMBLE_DIR)/nimble/controller/include \
 		-I$(NIMBLE_DIR)/nimble/controller/src
 
-NIMBLE_DRV_INC := \
-		# -I$(NIMBLE_DIR)/nimble/drivers/nrf5x/include/ble
-
 NIMBLE_INC := \
 		 $(NIMBLE_PORTING_INC) \
 		 $(NIMBLE_HOST_INC) \
 		 $(NIMBLE_TPT_INC) \
-		 $(NIMBLE_CTRL_INC) \
+		 $(NIMBLE_CTRL_INC)
 
 NIMBLE_DEFINES := -DNIMBLE_CFG_CONTROLLER=1 -DNIMBLE_NPL_OS_EXTRA_INCLUDE=\"npl_os_extra.h\"
 
-CFLAGS += -I$(FW_DIR)/include $(RTOS_INC) $(NIMBLE_INC) $(NIMBLE_DEFINES)
+CFLAGS += $(RTOS_INC) $(NIMBLE_INC) $(NIMBLE_DEFINES)
 
 # The assembler must be able to find freertos_risc_v_chip_specific_extensions.h
 # (and portContext.h) when building portASM.S. CFLAGS is passed to $(AS)
