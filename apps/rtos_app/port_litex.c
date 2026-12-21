@@ -50,6 +50,14 @@ static inline void set_mie(uint32_t bits) {
 }
 
 /* --------------------------------------------------------------------
+ * vPortEnterCritical / vPortExitCritical wrappers
+ * ------------------------------------------------------------------ */
+
+void vPortEnterCritical(void) { portENTER_CRITICAL(); }
+
+void vPortExitCritical(void) { portEXIT_CRITICAL(); }
+
+/* --------------------------------------------------------------------
  * Timer0 tick
  *
  * LiteX timer0 is a 32-bit countdown timer. When VALUE reaches 0 and

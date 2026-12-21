@@ -68,6 +68,12 @@ extern void vPortSetupTimerInterrupt(void);
 #define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS() /* shared with tick timer */
 #define portGET_RUN_TIME_COUNTER_VALUE() ulPortGetRunTimeCounterValue()
 
+/* vPortEnterCritical / vPortExitCritical wrappers ---------------------*/
+#ifndef __ASSEMBLER__
+void vPortEnterCritical(void);
+void vPortExitCritical(void);
+#endif
+
 /* Optional API inclusion --------------------------------------------- */
 
 #define INCLUDE_vTaskPrioritySet 1

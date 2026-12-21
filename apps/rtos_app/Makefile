@@ -136,7 +136,7 @@ NIMBLE_SRCS := \
 
 NIMBLE_OBJS := $(patsubst $(NIMBLE_DIR)/%.c,%.o,$(NIMBLE_SRCS))
 
-FW_OBJS := main.o port_litex.o freertos_riscv_additions.o crt0.o
+FW_OBJS := main.o port_litex.o crt0.o
 
 OBJECTS := $(FW_OBJS) $(RTOS_OBJS) $(NIMBLE_OBJS)
 OBJECTS := $(addprefix $(APP_BUILD_DIR)/,$(OBJECTS))
@@ -190,7 +190,6 @@ NIMBLE_INC := \
 NIMBLE_DEFINES := -DNIMBLE_CFG_CONTROLLER=1
 
 CFLAGS += -I$(FW_DIR)/include $(RTOS_INC) $(NIMBLE_INC) $(NIMBLE_DEFINES)
-CFLAGS += -include $(FW_DIR)/freertos_riscv_additions.h
 
 # The assembler must be able to find freertos_risc_v_chip_specific_extensions.h
 # (and portContext.h) when building portASM.S. CFLAGS is passed to $(AS)
