@@ -156,7 +156,6 @@ APP_INC := \
     -I$(APP_DIR)/include
 
 RTOS_INC := \
-    -I$(APP_DIR)/config \
 		-I$(APP_DIR)/porting/litex_rtos/include \
     -I$(RTOS_DIR)/include \
     -I$(RTOS_PORT)
