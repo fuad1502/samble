@@ -122,23 +122,19 @@ NIMBLE_CTRL_SRCS := \
 		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_utils.c \
 		$(NIMBLE_DIR)/nimble/controller/src/ble_ll_whitelist.c
 
-NIMBLE_DRV_SRCS := \
-# 		$(NIMBLE_DIR)/porting/nimble/src/hal_timer.c \
-# 		$(NIMBLE_DIR)/nimble/drivers/nrf52/src/ble_hw.c \
-# 		$(NIMBLE_DIR)/nimble/drivers/nrf52/src/ble_phy.c \
-
 NIMBLE_SRCS := \
 		 $(NIMBLE_PORTING_SRCS) \
 		 $(NIMBLE_HOST_SRCS) \
 		 $(NIMBLE_TPT_SRCS) \
 		 $(NIMBLE_CTRL_SRCS) \
-		 $(NIMBLE_DRV_SRCS)
+
+NIMBLE_DRV_OBJS := ble_hw.o ble_phy.o hal_timer.o
 
 NIMBLE_OBJS := $(patsubst $(NIMBLE_DIR)/%.c,%.o,$(NIMBLE_SRCS))
 
 APP_OBJS := main.o ble_app.o
 
-OBJECTS := $(APP_OBJS) $(RTOS_OBJS) $(NIMBLE_OBJS)
+OBJECTS := $(APP_OBJS) $(RTOS_OBJS) $(NIMBLE_OBJS) $(NIMBLE_DRV_OBJS)
 OBJECTS := $(addprefix $(APP_BUILD_DIR)/,$(OBJECTS))
 
 # Source lookup. The app's src/ must come before the LiteX BIOS directory so
@@ -146,6 +142,7 @@ OBJECTS := $(addprefix $(APP_BUILD_DIR)/,$(OBJECTS))
 # the CPU directory so our crt0.S beats LiteX's version.
 vpath %.c $(APP_DIR)/src \
           $(APP_DIR)/porting/litex_rtos/src \
+					$(APP_DIR)/drivers/samble/src \
           $(RTOS_DIR) $(RTOS_PORT) $(RTOS_MM) \
           $(NIMBLE_DIR) \
           $(BIOS_DIRECTORY) $(BIOS_DIRECTORY)/cmds $(CPU_DIRECTORY)

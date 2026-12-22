@@ -6,6 +6,7 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
+#include "ble_app.h"
 #include "port_litex.h"
 
 #define FREERTOS_DEMO_NAME "blinky"
@@ -48,6 +49,7 @@ int main(void) {
   printf("Demo:            %s\n", FREERTOS_DEMO_NAME);
   puts("");
 
+  ble_main();
   app_main();
 
   /* vTaskStartScheduler does not return on success. If it does, the
