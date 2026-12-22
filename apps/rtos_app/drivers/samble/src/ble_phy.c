@@ -1,4 +1,5 @@
 #include "controller/ble_phy.h"
+#include "controller/ble_ll.h"
 
 int ble_phy_init(void) { return 0; }
 
