@@ -4,7 +4,7 @@ all: app bitstream
 .PHONY: test
 test: test_bench_test configurator_test phy_test
 
-SOC_ARGS ?= --integrated-rom-size=0x20000 --integrated-sram-size=0x20000
+SOC_ARGS ?= --integrated-rom-size=0x20000 --integrated-sram-size=0x20000 --libc-mode=full
 
 .PHONY: run
 run: app
