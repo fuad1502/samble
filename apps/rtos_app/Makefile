@@ -189,9 +189,11 @@ NIMBLE_INC := \
 		 $(NIMBLE_TPT_INC) \
 		 $(NIMBLE_CTRL_INC)
 
+NIMBLE_DRV_INC := -I$(APP_DIR)/drivers/samble/include
+
 NIMBLE_DEFINES := -DNIMBLE_CFG_CONTROLLER=1 -DNIMBLE_NPL_OS_EXTRA_INCLUDE=\"npl_os_extra.h\"
 
-CFLAGS += $(APP_INC) $(RTOS_INC) $(NIMBLE_INC) $(NIMBLE_DEFINES)
+CFLAGS += $(APP_INC) $(RTOS_INC) $(NIMBLE_INC) $(NIMBLE_DRV_INC) $(NIMBLE_DEFINES)
 
 # The assembler must be able to find freertos_risc_v_chip_specific_extensions.h
 # (and portContext.h) when building portASM.S. CFLAGS is passed to $(AS)
