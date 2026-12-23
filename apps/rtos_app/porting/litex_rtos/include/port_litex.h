@@ -62,9 +62,13 @@ void litex_fail(const char *why) __attribute__((noreturn));
 void litex_reboot(void);
 
 /* --------------------------------------------------------------------
- * ISR query helpers
+ * ISR hooks
  * ------------------------------------------------------------------ */
 extern volatile uint8_t litex_isr_depth;
+
+typedef void (*isr_handler)(void);
+
+int litex_register_isr_handler(unsigned int irqn, isr_handler handler);
 
 #ifdef __cplusplus
 }

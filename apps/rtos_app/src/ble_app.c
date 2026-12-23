@@ -1,9 +1,15 @@
 #include "ble_app.h"
 
+#include "generated/csr.h"
+#include "generated/soc.h"
+#include "irq.h"
+
 #include "console/console.h"
 #include "host/ble_hs.h"
 #include "nimble/nimble_port.h"
 #include "nimble/nimble_port_freertos.h"
+
+#include "samble_phy.h"
 
 static void scan(void);
 
@@ -60,6 +66,13 @@ static void ble_host_task(void *param) { nimble_port_run(); }
 void ble_main(void) {
   nimble_port_init();
   nimble_port_freertos_init(ble_host_task);
+
   ble_hs_cfg.sync_cb = on_sync;
   ble_hs_cfg.reset_cb = on_reset;
+
+  // Setup SamBLE PHY ISR
+  ble_npl_hw_set_isr(BLE_PHY_INTERRUPT, samble_phy_isr_handler);
+  ble_phy_ev_enable_write(1 << CSR_BLE_PHY_EV_ENABLE_PDU_DETECT_OFFSET |
+                          1 << CSR_BLE_PHY_EV_ENABLE_HEADER_DETECT_OFFSET);
+  irq_setmask(irq_getmask() | 1 << BLE_PHY_INTERRUPT);
 }

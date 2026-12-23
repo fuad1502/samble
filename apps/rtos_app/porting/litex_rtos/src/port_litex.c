@@ -260,6 +260,22 @@ static void timer0_isr_handler(BaseType_t *pxHigherPriorityTaskWoken) {
 }
 
 /* --------------------------------------------------------------------
+ * ISR hooks
+ * ------------------------------------------------------------------ */
+
+volatile uint8_t litex_isr_depth;
+
+static isr_handler isr_handlers[CONFIG_CPU_INTERRUPTS] = {NULL};
+
+int litex_register_isr_handler(unsigned int irqn, isr_handler handler) {
+  if (irqn >= CONFIG_CPU_INTERRUPTS)
+    return -1;
+
+  isr_handlers[irqn] = handler;
+  return 0;
+}
+
+/* --------------------------------------------------------------------
  * Top-level interrupt dispatch — called by FreeRTOS portASM.S on any
  * asynchronous trap (machine external interrupt in our case).
  *
@@ -269,8 +285,6 @@ static void timer0_isr_handler(BaseType_t *pxHigherPriorityTaskWoken) {
  * vTaskSwitchContext so the port's RESTORE_CONTEXT picks up the new
  * pxCurrentTCB.
  * ------------------------------------------------------------------ */
-
-volatile uint8_t litex_isr_depth;
 
 void freertos_risc_v_application_interrupt_handler(void) {
   BaseType_t xHigher = pdFALSE;
@@ -289,7 +303,10 @@ void freertos_risc_v_application_interrupt_handler(void) {
       uart_isr_handler(&xHigher);
     }
 #endif
-    else {
+    else if (i < CONFIG_CPU_INTERRUPTS && isr_handlers[i] != NULL) {
+      isr_handlers[i]();
+      xHigher = pdTRUE;
+    } else {
       /* Spurious or unhandled — disable the source so we don't
        * live-lock on a misconfigured peripheral. */
       irq_setmask(irq_getmask() & ~(1u << i));
