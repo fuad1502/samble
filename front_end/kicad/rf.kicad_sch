@@ -6201,7 +6201,7 @@
 				)
 			)
 		)
-		(property "LCSC" "2450FB15A0050001E"
+		(property "LCSC" "C17352285"
 			(at 240.03 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -12586,7 +12586,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2151562"
+		(property "LCSC" "C2151504"
 			(at 123.19 67.31 0)
 			(hide yes)
 			(show_name no)

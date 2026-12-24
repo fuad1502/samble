@@ -8813,7 +8813,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2151562"
+		(property "LCSC" "C2151504"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13528,7 +13528,7 @@
 				)
 			)
 		)
-		(property "LCSC" "2450FB15A0050001E"
+		(property "LCSC" "C17352285"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19073,7 +19073,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "github.com/fuad1502/SamBLE"
+	(gr_text "github.com/fuad1502/samble"
 		(at 101 65 0)
 		(layer "F.SilkS")
 		(uuid "15ae24fd-3a34-492d-b85f-a05b52bc5de0")
