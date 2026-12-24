@@ -24,6 +24,7 @@ from litex.soc.cores.led import LedChaser
 
 from ble_phy import BlePhy, BlePhyPad, BlePhyPadDdr
 from clock_enable import ClockEnable
+from timer import Timer
 
 front_end_pmod = [
     (
@@ -293,7 +294,7 @@ class BaseSoC(SoCCore):
             self.comb += i_quadrature.eq(o_quadrature)
 
         # BLE PHY ----------------------------------------------------------------------------------
-        self.submodules.ble_phy = (  # pyright: ignore[reportAttributeAccessIssue]
+        self.submodules.samble_phy = (  # pyright: ignore[reportAttributeAccessIssue]
             BlePhy(
                 platform=platform,
                 pads=pads,
@@ -303,7 +304,13 @@ class BaseSoC(SoCCore):
                 iq_sample_rate=20e6,
             )
         )
-        self.irq.add("ble_phy")
+        self.irq.add("samble_phy")
+
+        # 32.768 kHz timer -------------------------------------------------------------------------
+        self.submodules.samble_os_timer = (  # pyright: ignore[reportAttributeAccessIssue]
+            Timer(multiplier=128, divider=390625, width=32)
+        )
+        self.irq.add("samble_os_timer")
 
         # Front End PMOD ---------------------------------------------------------------------------
         platform.add_extension(front_end_pmod)

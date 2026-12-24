@@ -5,6 +5,7 @@ from migen import *  # pyright: ignore[reportWildcardImportFromLibrary]
 from litex.tools import litex_sim
 
 from ble_phy import BlePhy, BlePhyPad, BlePhyPadDdr
+from timer import Timer
 
 
 class BlePhySimSoC(litex_sim.SimSoC):
@@ -42,10 +43,17 @@ class BlePhySimSoC(litex_sim.SimSoC):
             )  # pyright: ignore[reportOperatorIssue]
             self.comb += i_quadrature.eq(o_quadrature)
 
-        self.submodules.ble_phy = (  # pyright: ignore[reportAttributeAccessIssue]
+        # BLE PHY ----------------------------------------------------------------------------------
+        self.submodules.samble_phy = (  # pyright: ignore[reportAttributeAccessIssue]
             BlePhy(platform=self.platform, pads=pads, data_width=data_width)
         )
-        self.irq.add("ble_phy")
+        self.irq.add("samble_phy")
+
+        # 32.768 kHz timer -------------------------------------------------------------------------
+        self.submodules.samble_os_timer = (  # pyright: ignore[reportAttributeAccessIssue]
+            Timer(multiplier=512, divider=15625, width=32)
+        )
+        self.irq.add("samble_os_timer")
 
 
 if __name__ == "__main__":
