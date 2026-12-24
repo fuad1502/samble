@@ -2,13 +2,13 @@
 
 #include "generated/csr.h"
 #include "generated/soc.h"
-#include "irq.h"
 
 #include "console/console.h"
 #include "host/ble_hs.h"
 #include "nimble/nimble_port.h"
 #include "nimble/nimble_port_freertos.h"
 
+#include "samble_os_timer.h"
 #include "samble_phy.h"
 
 static void scan(void);
@@ -71,8 +71,10 @@ void ble_main(void) {
   ble_hs_cfg.reset_cb = on_reset;
 
   // Setup SamBLE PHY ISR
-  ble_npl_hw_set_isr(BLE_PHY_INTERRUPT, samble_phy_isr_handler);
-  ble_phy_ev_enable_write(1 << CSR_BLE_PHY_EV_ENABLE_PDU_DETECT_OFFSET |
-                          1 << CSR_BLE_PHY_EV_ENABLE_HEADER_DETECT_OFFSET);
-  irq_setmask(irq_getmask() | 1 << BLE_PHY_INTERRUPT);
+  ble_npl_hw_set_isr(SAMBLE_PHY_INTERRUPT, samble_phy_isr_handler);
+  samble_phy_init();
+
+  // Setup SamBLE OS Timer ISR
+  ble_npl_hw_set_isr(SAMBLE_OS_TIMER_INTERRUPT, samble_os_timer_isr_handler);
+  samble_os_timer_init();
 }

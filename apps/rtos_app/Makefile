@@ -128,7 +128,7 @@ NIMBLE_SRCS := \
 		 $(NIMBLE_TPT_SRCS) \
 		 $(NIMBLE_CTRL_SRCS) \
 
-NIMBLE_DRV_OBJS := ble_hw.o ble_phy.o hal_timer.o samble_phy.o
+NIMBLE_DRV_OBJS := ble_hw.o ble_phy.o hal_timer.o samble_phy.o samble_os_timer.o
 
 NIMBLE_LITEX_PORTING_OBJS := npl_os_freertos_litex.o
 
