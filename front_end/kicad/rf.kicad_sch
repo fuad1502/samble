@@ -3160,12 +3160,6 @@
 		(uuid "47467aad-c577-4af1-83ee-a7ca6db052be")
 	)
 	(junction
-		(at 154.94 34.29)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "526f9b8b-86b1-4575-88a0-f988482ccf3c")
-	)
-	(junction
 		(at 57.15 154.94)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3300,6 +3294,10 @@
 	(no_connect
 		(at 123.19 85.09)
 		(uuid "1a7a9c2b-09a9-47ff-84de-fce24efb1b45")
+	)
+	(no_connect
+		(at 158.75 34.29)
+		(uuid "3b1c6a8d-4dc6-43aa-b126-924e28a7ac27")
 	)
 	(no_connect
 		(at 168.91 113.03)
@@ -3661,16 +3659,6 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 34.29) (xy 154.94 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3e0deb09-303f-47db-8ec1-39ad77690d24")
-	)
-	(wire
-		(pts
 			(xy 154.94 179.07) (xy 154.94 181.61)
 		)
 		(stroke
@@ -3818,16 +3806,6 @@
 			(type default)
 		)
 		(uuid "5e1a5186-e165-43b7-8505-554bc28da4d6")
-	)
-	(wire
-		(pts
-			(xy 154.94 34.29) (xy 154.94 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61fb4fe2-8db3-47dd-acd8-13da4009ab7f")
 	)
 	(wire
 		(pts
@@ -4001,7 +3979,7 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 36.83) (xy 154.94 34.29)
+			(xy 154.94 34.29) (xy 154.94 36.83)
 		)
 		(stroke
 			(width 0)
@@ -5650,7 +5628,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "1u"
 			(at 95.25 186.6899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5694,7 +5672,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B103KB5NNNC"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 91.44 185.42 90)
 			(hide yes)
 			(show_name no)
@@ -5705,7 +5683,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15195"
+		(property "LCSC" "C52923"
 			(at 91.44 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -7011,7 +6989,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "1u"
 			(at 127 186.6899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7055,7 +7033,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B103KB5NNNC"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 123.19 185.42 90)
 			(hide yes)
 			(show_name no)
@@ -7066,7 +7044,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15195"
+		(property "LCSC" "C52923"
 			(at 123.19 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9057,7 +9035,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100p"
+		(property "Value" "10n"
 			(at 147.32 186.6899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9101,7 +9079,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402CG101J500NT"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 143.51 185.42 90)
 			(hide yes)
 			(show_name no)
@@ -9112,7 +9090,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1546"
+		(property "LCSC" "C15195"
 			(at 143.51 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9987,7 +9965,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 154.94 31.75 0)
+		(at 154.94 34.29 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -9999,7 +9977,7 @@
 		(fields_autoplaced yes)
 		(uuid "8720eaed-4cd1-4c2d-9d82-db9a072dc2e4")
 		(property "Reference" "#PWR06"
-			(at 154.94 25.4 0)
+			(at 154.94 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10010,7 +9988,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 154.94 26.67 0)
+			(at 154.94 29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10020,7 +9998,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 31.75 0)
+			(at 154.94 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10031,7 +10009,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 31.75 0)
+			(at 154.94 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10042,7 +10020,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 154.94 31.75 0)
+			(at 154.94 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11762,7 +11740,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100p"
+		(property "Value" "10n"
 			(at 83.82 186.6899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11806,7 +11784,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402CG101J500NT"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 80.01 185.42 90)
 			(hide yes)
 			(show_name no)
@@ -11817,7 +11795,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1546"
+		(property "LCSC" "C15195"
 			(at 80.01 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -12232,7 +12210,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100p"
+		(property "Value" "10n"
 			(at 115.57 186.6899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12276,7 +12254,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402CG101J500NT"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 111.76 185.42 90)
 			(hide yes)
 			(show_name no)
@@ -12287,7 +12265,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1546"
+		(property "LCSC" "C15195"
 			(at 111.76 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -12988,7 +12966,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "1u"
 			(at 158.75 186.6899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13032,7 +13010,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B103KB5NNNC"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 154.94 185.42 90)
 			(hide yes)
 			(show_name no)
@@ -13043,7 +13021,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15195"
+		(property "LCSC" "C52923"
 			(at 154.94 185.42 0)
 			(hide yes)
 			(show_name no)
