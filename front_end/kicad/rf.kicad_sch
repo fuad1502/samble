@@ -1291,9 +1291,10 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "CONSMA001-SMD-G-T:CONSMA001-SMD-G-T"
+		(symbol "Connector:Conn_Coaxial"
 			(pin_names
 				(offset 1.016)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -1301,28 +1302,26 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at -3.81 1.524 0)
+				(at 0.254 3.048 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left bottom)
 				)
 			)
-			(property "Value" "CONSMA001-SMD-G-T"
-				(at -4.064 -6.858 0)
+			(property "Value" "Conn_Coaxial"
+				(at 2.921 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left bottom)
 				)
 			)
-			(property "Footprint" "CONSMA001-SMD-G-T:LINX_CONSMA001-SMD-G-T"
+			(property "Footprint" ""
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1331,10 +1330,9 @@
 					(font
 						(size 1.27 1.27)
 					)
-					(justify bottom)
 				)
 			)
-			(property "Datasheet" "https://www.mouser.com/datasheet/2/418/9/ENG_DS_CONSMA001_SMD_G_T_G-3238461.pdf"
+			(property "Datasheet" ""
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1343,10 +1341,9 @@
 					(font
 						(size 1.27 1.27)
 					)
-					(justify bottom)
 				)
 			)
-			(property "Description" "SMA Jack 50 Ohm PCB Surface Mount"
+			(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1355,10 +1352,9 @@
 					(font
 						(size 1.27 1.27)
 					)
-					(justify bottom)
 				)
 			)
-			(property "DATASHEET_URL" "https://www.mouser.com/datasheet/2/418/9/ENG_DS_CONSMA001_SMD_G_T_G-3238461.pdf"
+			(property "ki_keywords" "BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1367,10 +1363,9 @@
 					(font
 						(size 1.27 1.27)
 					)
-					(justify bottom)
 				)
 			)
-			(property "MANUFACTURER" "TE Connectivity"
+			(property "ki_fp_filters" "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1379,38 +1374,25 @@
 					(font
 						(size 1.27 1.27)
 					)
-					(justify bottom)
 				)
 			)
-			(property "MPN" "CONSMA001-SMD-G-T"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
+			(symbol "Conn_Coaxial_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy -0.508 0)
 					)
-					(justify bottom)
-				)
-			)
-			(property "SOURCE_URL" "https://www.snapeda.com/parts/CONSMA001-SMD-G-T/TE+Connectivity/view-part/"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
+					(stroke
+						(width 0)
+						(type default)
 					)
-					(justify bottom)
+					(fill
+						(type none)
+					)
 				)
-			)
-			(symbol "CONSMA001-SMD-G-T_0_0"
 				(arc
-					(start -3.175 0.635)
-					(mid -2.5427 0)
-					(end -3.175 -0.635)
+					(start 1.778 0)
+					(mid 0.222 -1.8079)
+					(end -1.778 -0.508)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1420,33 +1402,9 @@
 					)
 				)
 				(arc
-					(start -3.175 -1.905)
-					(mid -2.5427 -2.54)
-					(end -3.175 -3.175)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.016 -1.016) (xy 1.016 -1.016)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.762 -3.302) (xy -1.27 -4.064)
-					)
+					(start -1.778 0.508)
+					(mid 0.2221 1.8084)
+					(end 1.778 0)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1457,9 +1415,9 @@
 				)
 				(circle
 					(center 0 0)
-					(radius 1.016)
+					(radius 0.508)
 					(stroke
-						(width 0.254)
+						(width 0.2032)
 						(type default)
 					)
 					(fill
@@ -1468,113 +1426,50 @@
 				)
 				(polyline
 					(pts
-						(xy 0 -1.016) (xy 0 -3.302)
+						(xy 0 -2.54) (xy 0 -1.778)
 					)
 					(stroke
-						(width 0.254)
+						(width 0)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-				(circle
-					(center 0 -2.54)
-					(radius 0.254)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -3.302) (xy -0.508 -4.064)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 -3.302) (xy -0.762 -3.302)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 -3.302) (xy 0.254 -4.064)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
+			)
+			(symbol "Conn_Coaxial_1_1"
 				(pin passive line
-					(at 2.54 0 180)
-					(length 5.08)
-					(name ""
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "In"
 						(effects
 							(font
-								(size 1.016 1.016)
+								(size 1.27 1.27)
 							)
 						)
 					)
 					(number "1"
 						(effects
 							(font
-								(size 1.016 1.016)
+								(size 1.27 1.27)
 							)
 						)
 					)
 				)
 				(pin passive line
-					(at 2.54 -2.54 180)
-					(length 5.08)
-					(name ""
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "Ext"
 						(effects
 							(font
-								(size 1.016 1.016)
+								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "S1"
+					(number "2"
 						(effects
 							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 -2.54 180)
-					(length 5.08)
-					(name ""
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "S2"
-						(effects
-							(font
-								(size 1.016 1.016)
+								(size 1.27 1.27)
 							)
 						)
 					)
@@ -3556,7 +3451,7 @@
 	)
 	(wire
 		(pts
-			(xy 265.43 36.83) (xy 265.43 39.37)
+			(xy 264.16 39.37) (xy 264.16 41.91)
 		)
 		(stroke
 			(width 0)
@@ -4026,7 +3921,7 @@
 	)
 	(wire
 		(pts
-			(xy 257.81 34.29) (xy 265.43 34.29)
+			(xy 257.81 34.29) (xy 259.08 34.29)
 		)
 		(stroke
 			(width 0)
@@ -4583,6 +4478,16 @@
 			(type default)
 		)
 		(uuid "cf14fae8-fa62-409c-9e55-0c8e2aa4c446")
+	)
+	(wire
+		(pts
+			(xy 71.12 113.03) (xy 71.12 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d0b96880-3c74-41ca-8c3c-a4cfdd87e7f2")
 	)
 	(wire
 		(pts
@@ -5198,6 +5103,88 @@
 		(uuid "daef8071-4ac3-49f3-af8f-3fe16b28ab05")
 	)
 	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 71.12 105.41 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "033424d2-cc84-4148-a431-6f91c0b977b1")
+		(property "Reference" "SW1"
+			(at 72.39 104.1399 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 72.39 106.6799 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
+			(at 66.04 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 71.12 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1316aa02-d812-4ae6-a0ea-b897addda6bf")
+		)
+		(pin "2"
+			(uuid "44282871-17ac-461f-8e5d-b4bcc4018cac")
+		)
+		(instances
+			(project "samble_front_end"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/0857b6dd-3ab0-4c29-a917-c2f8d90a6c1f"
+					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 143.51 189.23 0)
 		(mirror y)
@@ -5603,7 +5590,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71E103KA01D"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 119.38 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -5614,7 +5601,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77013"
+		(property "LCSC" "C15195"
 			(at 119.38 34.29 90)
 			(hide yes)
 			(show_name no)
@@ -5707,7 +5694,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71E103KA01D"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 91.44 185.42 90)
 			(hide yes)
 			(show_name no)
@@ -5718,7 +5705,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77013"
+		(property "LCSC" "C15195"
 			(at 91.44 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -5811,7 +5798,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R60J105KE19D"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 22.86 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -5822,7 +5809,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15684"
+		(property "LCSC" "C52923"
 			(at 22.86 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -6085,7 +6072,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71E103KA01D"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 34.29 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -6096,7 +6083,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77013"
+		(property "LCSC" "C15195"
 			(at 34.29 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -6307,7 +6294,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71C104KA88D"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 58.42 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -6318,7 +6305,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C71629"
+		(property "LCSC" "C1525"
 			(at 58.42 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -6412,7 +6399,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H101JA01D"
+		(property "MPN" "0402CG101J500NT"
 			(at 71.12 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -6423,7 +6410,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77177"
+		(property "LCSC" "C1546"
 			(at 71.12 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -6516,7 +6503,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402JR-0710KL"
+		(property "MPN" "0402WGF1002TCE"
 			(at 125.73 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -6527,7 +6514,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C60489"
+		(property "LCSC" "C25744"
 			(at 125.73 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -6621,7 +6608,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71C104KA88D"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 104.14 22.86 0)
 			(hide yes)
 			(show_name no)
@@ -6632,7 +6619,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C71629"
+		(property "LCSC" "C1525"
 			(at 104.14 22.86 0)
 			(hide yes)
 			(show_name no)
@@ -6884,7 +6871,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71E103KA01D"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 57.15 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -6895,7 +6882,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77013"
+		(property "LCSC" "C15195"
 			(at 57.15 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -7068,7 +7055,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71E103KA01D"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 123.19 185.42 90)
 			(hide yes)
 			(show_name no)
@@ -7079,7 +7066,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77013"
+		(property "LCSC" "C15195"
 			(at 123.19 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -7277,7 +7264,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71C104KA88D"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 46.99 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -7288,7 +7275,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C71629"
+		(property "LCSC" "C1525"
 			(at 46.99 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -7460,7 +7447,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71C104KA88D"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 24.13 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -7471,7 +7458,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C71629"
+		(property "LCSC" "C1525"
 			(at 24.13 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -7813,7 +7800,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 265.43 39.37 0)
+		(at 264.16 41.91 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -7825,7 +7812,7 @@
 		(fields_autoplaced yes)
 		(uuid "4e38af7f-7960-4b4a-976f-35621b925eff")
 		(property "Reference" "#PWR013"
-			(at 265.43 45.72 0)
+			(at 264.16 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7836,7 +7823,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 265.43 44.45 0)
+			(at 264.16 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7846,7 +7833,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 265.43 39.37 0)
+			(at 264.16 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7857,7 +7844,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 265.43 39.37 0)
+			(at 264.16 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7868,7 +7855,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 265.43 39.37 0)
+			(at 264.16 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8387,7 +8374,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R60J105KE19D"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 48.26 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -8398,7 +8385,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15684"
+		(property "LCSC" "C52923"
 			(at 48.26 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -8579,110 +8566,6 @@
 			(project "samble_front_end"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/0857b6dd-3ab0-4c29-a917-c2f8d90a6c1f"
 					(reference "#PWR018")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Switch:SW_Push")
-		(at 71.12 105.41 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5c8951b1-2a2d-45a8-bd5a-d337fb499794")
-		(property "Reference" "SW1"
-			(at 72.39 104.1399 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TL3301NF160QG"
-			(at 72.39 106.6799 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_NO_E-Switch_TL3301NxxxxxG"
-			(at 66.04 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 66.04 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Push button switch, generic, two pins"
-			(at 71.12 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "TL3301NF160QG/P010515"
-			(at 71.12 105.41 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C273527"
-			(at 71.12 105.41 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1121c791-3b58-4246-9e4a-20dee6380294")
-		)
-		(pin "2"
-			(uuid "63fe5dce-3826-4b2d-a06c-1ed766e7966f")
-		)
-		(instances
-			(project "samble_front_end"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/0857b6dd-3ab0-4c29-a917-c2f8d90a6c1f"
-					(reference "SW1")
 					(unit 1)
 				)
 			)
@@ -9218,7 +9101,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H101JA01D"
+		(property "MPN" "0402CG101J500NT"
 			(at 143.51 185.42 90)
 			(hide yes)
 			(show_name no)
@@ -9229,7 +9112,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77177"
+		(property "LCSC" "C1546"
 			(at 143.51 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9608,7 +9491,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71C104KA88D"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 35.56 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9619,7 +9502,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C71629"
+		(property "LCSC" "C1525"
 			(at 35.56 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9792,7 +9675,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71C104KA88D"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 69.85 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9803,7 +9686,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C71629"
+		(property "LCSC" "C1525"
 			(at 69.85 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9896,7 +9779,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402JR-0710KL"
+		(property "MPN" "0402WGF1002TCE"
 			(at 71.12 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -9907,7 +9790,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C60489"
+		(property "LCSC" "C25744"
 			(at 71.12 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -10249,7 +10132,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H101JA01D"
+		(property "MPN" "0402CG101J500NT"
 			(at 46.99 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -10260,7 +10143,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77177"
+		(property "LCSC" "C1546"
 			(at 46.99 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -10354,7 +10237,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71E103KA01D"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 81.28 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -10365,7 +10248,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77013"
+		(property "LCSC" "C15195"
 			(at 81.28 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -10472,7 +10355,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 71.12 110.49 0)
+		(at 71.12 113.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10483,7 +10366,7 @@
 		(fields_autoplaced yes)
 		(uuid "92ca729b-b7db-4306-b2e7-fb95d746c7fc")
 		(property "Reference" "#PWR065"
-			(at 71.12 116.84 0)
+			(at 71.12 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10494,7 +10377,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 71.12 115.57 0)
+			(at 71.12 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10504,7 +10387,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 71.12 110.49 0)
+			(at 71.12 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10515,7 +10398,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 71.12 110.49 0)
+			(at 71.12 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10526,7 +10409,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 71.12 110.49 0)
+			(at 71.12 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10931,7 +10814,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H101JA01D"
+		(property "MPN" "0402CG101J500NT"
 			(at 24.13 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -10942,7 +10825,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77177"
+		(property "LCSC" "C1546"
 			(at 24.13 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -11819,7 +11702,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07220RL"
+		(property "MPN" "0402WGF2200TCE"
 			(at 106.68 120.65 90)
 			(hide yes)
 			(show_name no)
@@ -11830,7 +11713,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C112291"
+		(property "LCSC" "C25091 "
 			(at 106.68 120.65 90)
 			(hide yes)
 			(show_name no)
@@ -11923,7 +11806,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H101JA01D"
+		(property "MPN" "0402CG101J500NT"
 			(at 80.01 185.42 90)
 			(hide yes)
 			(show_name no)
@@ -11934,7 +11817,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77177"
+		(property "LCSC" "C1546"
 			(at 80.01 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -12106,7 +11989,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71E103KA01D"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 58.42 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -12117,7 +12000,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77013"
+		(property "LCSC" "C15195"
 			(at 58.42 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -12211,7 +12094,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H101JA01D"
+		(property "MPN" "0402CG101J500NT"
 			(at 24.13 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -12222,7 +12105,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77177"
+		(property "LCSC" "C1546"
 			(at 24.13 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -12393,7 +12276,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H101JA01D"
+		(property "MPN" "0402CG101J500NT"
 			(at 111.76 185.42 90)
 			(hide yes)
 			(show_name no)
@@ -12404,7 +12287,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77177"
+		(property "LCSC" "C1546"
 			(at 111.76 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -12754,6 +12637,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:Conn_Coaxial")
+		(at 264.16 34.29 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "d49bc925-9b93-4b47-86fa-45898df43626")
+		(property "Reference" "J3"
+			(at 267.97 33.3131 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Conn_Coaxial"
+			(at 267.97 35.8531 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
+			(at 264.16 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+			(at 264.16 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "797c3782-636a-47a5-b688-e8b983e91c67")
+		)
+		(pin "1"
+			(uuid "54f5740d-6516-486c-af41-a29a55313180")
+		)
+		(instances
+			(project "samble_front_end"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/0857b6dd-3ab0-4c29-a917-c2f8d90a6c1f"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 118.11 113.03 270)
 		(unit 1)
@@ -13067,7 +13032,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71E103KA01D"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 154.94 185.42 90)
 			(hide yes)
 			(show_name no)
@@ -13078,7 +13043,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77013"
+		(property "LCSC" "C15195"
 			(at 154.94 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -13261,7 +13226,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71E103KA01D"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 34.29 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -13272,7 +13237,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77013"
+		(property "LCSC" "C15195"
 			(at 34.29 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -13445,7 +13410,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H101JA01D"
+		(property "MPN" "0402CG101J500NT"
 			(at 48.26 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -13456,7 +13421,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77177"
+		(property "LCSC" "C1546"
 			(at 48.26 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -13477,151 +13442,6 @@
 			(project "samble_front_end"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/0857b6dd-3ab0-4c29-a917-c2f8d90a6c1f"
 					(reference "C68")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "CONSMA001-SMD-G-T:CONSMA001-SMD-G-T")
-		(at 267.97 34.29 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dfb55b4f-479d-423f-820c-c662be0348c9")
-		(property "Reference" "J5"
-			(at 269.0495 27.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "CONSMA001-SMD-G-T"
-			(at 269.0495 30.48 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "CONSMA001_SMD_G_T:LINX_CONSMA001-SMD-G-T"
-			(at 267.97 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/418/9/ENG_DS_CONSMA001_SMD_G_T_G-3238461.pdf"
-			(at 267.97 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "Description" "SMA Jack 50 Ohm PCB Surface Mount"
-			(at 267.97 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "DATASHEET_URL" "https://www.mouser.com/datasheet/2/418/9/ENG_DS_CONSMA001_SMD_G_T_G-3238461.pdf"
-			(at 267.97 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "MANUFACTURER" "TE Connectivity"
-			(at 267.97 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "MPN" "CONSMA001-SMD-G-T"
-			(at 267.97 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "SOURCE_URL" "https://www.snapeda.com/parts/CONSMA001-SMD-G-T/TE+Connectivity/view-part/"
-			(at 267.97 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "LCSC" "C22418168"
-			(at 267.97 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "S1"
-			(uuid "846310d9-8e34-47f5-80dc-83ac1da4baf3")
-		)
-		(pin "1"
-			(uuid "56c8e9ba-034a-475d-83b1-c86da1678690")
-		)
-		(pin "S2"
-			(uuid "ef840b1f-ef82-4a50-bd1e-55e66fd7f1f2")
-		)
-		(instances
-			(project "samble_front_end"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/0857b6dd-3ab0-4c29-a917-c2f8d90a6c1f"
-					(reference "J5")
 					(unit 1)
 				)
 			)

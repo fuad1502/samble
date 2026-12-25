@@ -582,20 +582,12 @@
         "pattern": "/RF/RF_CAP"
       },
       {
-        "netclass": "RF",
+        "netclass": "Default",
         "pattern": "/RF/RFP24"
-      },
-      {
-        "netclass": "RF",
-        "pattern": "/RF/RFN24"
       },
       {
         "netclass": "Default",
         "pattern": "/RF/RFN24"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/RF/RFP24"
       }
     ]
   },
@@ -644,7 +636,7 @@
           "group_by": false,
           "label": "Value",
           "name": "Value",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -656,7 +648,7 @@
           "group_by": false,
           "label": "Footprint",
           "name": "Footprint",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -692,7 +684,7 @@
           "group_by": false,
           "label": "MPN",
           "name": "MPN",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -818,7 +810,7 @@
         "uuid": "e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
       }
     ],
-    "used_designators": "G1,TP2",
+    "used_designators": "G1,J3,SW1,TP2",
     "variants": []
   },
   "sheets": [

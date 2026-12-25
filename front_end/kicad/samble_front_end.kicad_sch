@@ -3066,7 +3066,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H102JA01D "
+		(property "MPN" "0402B102K500NT"
 			(at 48.26 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -3077,7 +3077,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C76947"
+		(property "LCSC" "C1523"
 			(at 48.26 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -3171,7 +3171,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71C104KA88D"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 82.55 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -3182,7 +3182,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C71629"
+		(property "LCSC" "C1525"
 			(at 82.55 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -4329,7 +4329,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H102JA01D "
+		(property "MPN" "0402B102K500NT"
 			(at 93.98 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -4340,7 +4340,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C76947"
+		(property "LCSC" "C1523"
 			(at 93.98 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -4434,7 +4434,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71C104KA88D"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 59.69 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -4445,7 +4445,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C71629"
+		(property "LCSC" "C1525"
 			(at 59.69 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -4539,7 +4539,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H102JA01D "
+		(property "MPN" "0402B102K500NT"
 			(at 71.12 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -4550,7 +4550,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C76947"
+		(property "LCSC" "C1523"
 			(at 71.12 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -4972,7 +4972,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71C104KA88D"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 105.41 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -4983,7 +4983,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C71629"
+		(property "LCSC" "C1525"
 			(at 105.41 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -5077,7 +5077,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H102JA01D "
+		(property "MPN" "0402B102K500NT"
 			(at 25.4 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -5088,7 +5088,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C76947"
+		(property "LCSC" "C1523"
 			(at 25.4 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -5888,7 +5888,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A106ME44D"
+		(property "MPN" "CL05A106MQ5NUNC"
 			(at 59.69 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -5899,7 +5899,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77000"
+		(property "LCSC" "C15525"
 			(at 59.69 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -5993,7 +5993,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71C104KA88D"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 36.83 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -6004,7 +6004,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C71629"
+		(property "LCSC" "C1525"
 			(at 36.83 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -6097,7 +6097,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R60J105KE19D"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 25.4 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -6108,7 +6108,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15684"
+		(property "LCSC" "C52923"
 			(at 25.4 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -6866,7 +6866,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A106ME44D"
+		(property "MPN" "CL05A106MQ5NUNC"
 			(at 36.83 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -6877,7 +6877,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77000"
+		(property "LCSC" "C15525"
 			(at 36.83 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -7049,7 +7049,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R60J105KE19D"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 48.26 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -7060,7 +7060,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15684"
+		(property "LCSC" "C52923"
 			(at 48.26 156.21 0)
 			(hide yes)
 			(show_name no)
