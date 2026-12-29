@@ -13,6 +13,7 @@ class Timer(LiteXModule):
         # Registers
         self.counter = CSRStatus(width)
         self.compare = CSRStorage(width)
+        self.trigger = CSRStorage(1)
 
         # Interrupts
         self.ev = EventManager()
@@ -32,8 +33,11 @@ class Timer(LiteXModule):
             ).Else(accumulator.eq(accumulator + multiplier)),
             self.counter.status.eq(counter),
             If(
-                (counter == self.compare.storage)
-                & (self.counter.status != counter),
+                (self.trigger.wr_stb == 1)
+                | (
+                    (counter == self.compare.storage)
+                    & (self.counter.status != counter)
+                ),
                 self.ev.cmp.trigger.eq(1),
             ).Else(self.ev.cmp.trigger.eq(0)),
         ]  # pyright: ignore[reportOperatorIssue]

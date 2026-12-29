@@ -19,7 +19,8 @@ void samble_os_timer_isr_handler(void) {
 
   // Invoke callbacks
   struct hal_timer *pos = timer_head;
-  while (pos != NULL && (int32_t)(pos->expiry - samble_os_timer_get_tick()) <= 0) {
+  while (pos != NULL &&
+         (int32_t)(pos->expiry - samble_os_timer_get_tick()) <= 0) {
     if (pos->cb_func) {
       pos->cb_func(pos->cb_arg);
     }
@@ -31,9 +32,11 @@ void samble_os_timer_isr_handler(void) {
   timer_head = pos;
   if (timer_head != NULL) {
     uint32_t current_time = samble_os_timer_get_tick();
-    samble_os_timer_set_cmp(timer_head->expiry > current_time
-                                ? timer_head->expiry
-                                : current_time + LATE_TIMER_DELAY_TICKS);
+    if ((int32_t)(timer_head->expiry - current_time) <= 0) {
+      samble_os_timer_trigger();
+    } else {
+      samble_os_timer_set_cmp(timer_head->expiry);
+    }
   } else {
     samble_os_timer_disable();
   }
@@ -58,6 +61,8 @@ void samble_os_timer_disable(void) {
 void samble_os_timer_set_cmp(uint32_t tick) {
   samble_os_timer_compare_write(tick);
 }
+
+void samble_os_timer_trigger(void) { samble_os_timer_trigger_write(1); }
 
 uint32_t samble_os_timer_get_tick(void) {
   uint32_t tick = samble_os_timer_counter_read();

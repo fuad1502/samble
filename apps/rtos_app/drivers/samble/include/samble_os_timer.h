@@ -14,6 +14,7 @@ void samble_os_timer_isr_handler(void);
 void samble_os_timer_enable(void);
 void samble_os_timer_disable(void);
 void samble_os_timer_set_cmp(uint32_t tick);
+void samble_os_timer_trigger(void);
 uint32_t samble_os_timer_get_tick(void);
 
 #endif /* SAMBLE_TIMER_H */

@@ -56,9 +56,11 @@ int hal_timer_stop(struct hal_timer *tmr) {
   if (prev == NULL) {
     timer_head = tmr->link.tqe_next;
     uint32_t current_time = samble_os_timer_get_tick();
-    samble_os_timer_set_cmp(timer_head->expiry > current_time
-                                ? timer_head->expiry
-                                : current_time + LATE_TIMER_DELAY_TICKS);
+    if ((int32_t)(timer_head->expiry - current_time) <= 0) {
+      samble_os_timer_trigger();
+    } else {
+      samble_os_timer_set_cmp(timer_head->expiry);
+    }
   } else {
     prev->link.tqe_next = tmr->link.tqe_next;
   }
@@ -97,9 +99,11 @@ int hal_timer_start_at(struct hal_timer *tmr, uint32_t tick) {
     tmr->link.tqe_next = pos;
     timer_head = tmr;
     uint32_t current_time = samble_os_timer_get_tick();
-    samble_os_timer_set_cmp(timer_head->expiry > current_time
-                                ? timer_head->expiry
-                                : current_time + LATE_TIMER_DELAY_TICKS);
+    if ((int32_t)(timer_head->expiry - current_time) <= 0) {
+      samble_os_timer_trigger();
+    } else {
+      samble_os_timer_set_cmp(timer_head->expiry);
+    }
   } else {
     tmr->link.tqe_next = pos;
     prev->link.tqe_next = tmr;
