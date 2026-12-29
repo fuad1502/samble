@@ -1,13 +1,17 @@
 #include <assert.h>
 
 #include "hal/hal_timer.h"
-
-#include "os/os.h"
 #include "samble_os_timer.h"
-#include "syscfg/syscfg.h"
 
-struct hal_timer *timer_head = NULL;
-int num_of_timers = 0;
+#include "irq.h"
+#include "os/os.h"
+
+static void samble_os_timer_isr_handler(void);
+static void samble_os_timer_enable(void);
+static void samble_os_timer_disable(void);
+
+static struct hal_timer *timer_head = NULL;
+static int num_of_timers = 0;
 
 int hal_timer_init(int timer_num, void *cfg) {
   assert(timer_num == MYNEWT_VAL(OS_CPUTIME_TIMER_NUM));
@@ -55,11 +59,11 @@ int hal_timer_stop(struct hal_timer *tmr) {
   // Remove timer
   if (prev == NULL) {
     timer_head = tmr->link.tqe_next;
-    uint32_t current_time = samble_os_timer_get_tick();
+    uint32_t current_time = samble_os_timer_counter_read();
     if ((int32_t)(timer_head->expiry - current_time) <= 0) {
-      samble_os_timer_trigger();
+      samble_os_timer_trigger_write(1);
     } else {
-      samble_os_timer_set_cmp(timer_head->expiry);
+      samble_os_timer_compare_write(timer_head->expiry);
     }
   } else {
     prev->link.tqe_next = tmr->link.tqe_next;
@@ -80,7 +84,7 @@ int hal_timer_start_at(struct hal_timer *tmr, uint32_t tick) {
 
   tmr->expiry = tick;
 
-  uint32_t current_time = samble_os_timer_get_tick();
+  uint32_t current_time = samble_os_timer_counter_read();
   int32_t time_to_expiry = (int32_t)(tick - current_time);
 
   OS_ENTER_CRITICAL(sr);
@@ -98,11 +102,11 @@ int hal_timer_start_at(struct hal_timer *tmr, uint32_t tick) {
   if (prev == NULL) {
     tmr->link.tqe_next = pos;
     timer_head = tmr;
-    uint32_t current_time = samble_os_timer_get_tick();
+    uint32_t current_time = samble_os_timer_counter_read();
     if ((int32_t)(timer_head->expiry - current_time) <= 0) {
-      samble_os_timer_trigger();
+      samble_os_timer_trigger_write(1);
     } else {
-      samble_os_timer_set_cmp(timer_head->expiry);
+      samble_os_timer_compare_write(timer_head->expiry);
     }
   } else {
     tmr->link.tqe_next = pos;
@@ -119,4 +123,61 @@ int hal_timer_start_at(struct hal_timer *tmr, uint32_t tick) {
   return 0;
 }
 
-uint32_t hal_timer_read(int timer_num) { return samble_os_timer_get_tick(); }
+uint32_t hal_timer_read(int timer_num) {
+  assert(timer_num == MYNEWT_VAL(OS_CPUTIME_TIMER_NUM));
+  return samble_os_timer_counter_read();
+}
+
+void samble_os_timer_init(void) {
+  ble_npl_hw_set_isr(SAMBLE_OS_TIMER_INTERRUPT, samble_os_timer_isr_handler);
+  return;
+}
+
+static void samble_os_timer_isr_handler(void) {
+  os_sr_t sr;
+
+  uint32_t pending = samble_os_timer_ev_pending_read();
+  samble_os_timer_ev_pending_write(pending);
+
+  OS_ENTER_CRITICAL(sr);
+
+  // Invoke callbacks
+  struct hal_timer *pos = timer_head;
+  while (pos != NULL &&
+         (int32_t)(pos->expiry - samble_os_timer_counter_read()) <= 0) {
+    if (pos->cb_func) {
+      pos->cb_func(pos->cb_arg);
+    }
+    pos = pos->link.tqe_next;
+    num_of_timers--;
+  }
+
+  // Update timer HEAD & CMP
+  timer_head = pos;
+  if (timer_head != NULL) {
+    uint32_t current_time = samble_os_timer_counter_read();
+    if ((int32_t)(timer_head->expiry - current_time) <= 0) {
+      samble_os_timer_trigger_write(1);
+    } else {
+      samble_os_timer_compare_write(timer_head->expiry);
+    }
+  } else {
+    samble_os_timer_disable();
+  }
+
+  OS_EXIT_CRITICAL(sr);
+}
+
+static void samble_os_timer_enable(void) {
+  samble_os_timer_ev_enable_write(1
+                                  << CSR_SAMBLE_OS_TIMER_EV_ENABLE_CMP_OFFSET);
+  irq_setmask(irq_getmask() | 1 << SAMBLE_OS_TIMER_INTERRUPT);
+}
+
+static void samble_os_timer_disable(void) {
+  samble_os_timer_ev_enable_write(0
+                                  << CSR_SAMBLE_OS_TIMER_EV_ENABLE_CMP_OFFSET);
+  irq_setmask(irq_getmask() & ~(1 << SAMBLE_OS_TIMER_INTERRUPT));
+  uint32_t pending = samble_os_timer_ev_pending_read();
+  samble_os_timer_ev_pending_write(pending);
+}

@@ -1,7 +1,6 @@
 #include "ble_app.h"
 
 #include "generated/csr.h"
-#include "generated/soc.h"
 
 #include "console/console.h"
 #include "host/ble_hs.h"
@@ -70,11 +69,6 @@ void ble_main(void) {
   ble_hs_cfg.sync_cb = on_sync;
   ble_hs_cfg.reset_cb = on_reset;
 
-  // Setup SamBLE PHY ISR
-  ble_npl_hw_set_isr(SAMBLE_PHY_INTERRUPT, samble_phy_isr_handler);
   samble_phy_init();
-
-  // Setup SamBLE OS Timer ISR
-  ble_npl_hw_set_isr(SAMBLE_OS_TIMER_INTERRUPT, samble_os_timer_isr_handler);
   samble_os_timer_init();
 }
