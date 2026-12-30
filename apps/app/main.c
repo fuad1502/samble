@@ -37,11 +37,11 @@ static void decode_ad_data(uint8_t *ad_data, uint8_t len) {
 
 static void decode_pdu_payload(uint16_t pdu_len, uint8_t pdu_type) {
   if (pdu_type == 0 || pdu_type == 2 || pdu_type == 6) {
-    uint32_t start_addr = ble_phy_rx_payload_buf_head_ptr_read();
+    uint32_t start_addr = samble_phy_rx_payload_buf_head_ptr_read();
     for (int i = 0; i < pdu_len; i++) {
       uint32_t addr = (start_addr + i) % BUFFER_DEPTH;
-      ble_phy_rx_payload_buf_ptr_write(addr);
-      payload[i] = ble_phy_rx_payload_buf_data_read();
+      samble_phy_rx_payload_buf_ptr_write(addr);
+      payload[i] = samble_phy_rx_payload_buf_data_read();
     }
 
     printf("Advertising address : %02x:%02x:%02x:%02x:%02x:%02x\n", payload[5],
@@ -54,34 +54,34 @@ static void decode_pdu_payload(uint16_t pdu_len, uint8_t pdu_type) {
 }
 
 static void ble_phy_isr(void) {
-  uint32_t pending = ble_phy_ev_pending_read();
-  ble_phy_ev_pending_write(pending);
+  uint32_t pending = samble_phy_ev_pending_read();
+  samble_phy_ev_pending_write(pending);
 
   int local_isr_count = isr_count;
   isr_count += 1;
 
-  if (pending & (1 << CSR_BLE_PHY_EV_PENDING_HEADER_DETECT_OFFSET)) {
+  if (pending & (1 << CSR_SAMBLE_PHY_EV_PENDING_HEADER_DETECT_OFFSET)) {
     printf("BLE PHY header detected! (%d)\n", local_isr_count);
 
-    uint16_t header = ble_phy_rx_header_read();
+    uint16_t header = samble_phy_rx_header_read();
 
     printf("Header              : 0x%04x\n", header);
     printf("\n");
   }
 
-  if (pending & (1 << CSR_BLE_PHY_EV_PENDING_PDU_DETECT_OFFSET)) {
+  if (pending & (1 << CSR_SAMBLE_PHY_EV_PENDING_PDU_DETECT_OFFSET)) {
     printf("BLE PHY PDU detected! (%d)\n", local_isr_count);
     packet_count += 1;
 
-    uint16_t header = ble_phy_rx_header_read();
-    uint32_t metadata = ble_phy_rx_metadata_read();
-    uint64_t timestamp = ble_phy_rx_timestamp_read();
-    uint32_t aa = ble_phy_rx_aa_read();
+    uint16_t header = samble_phy_rx_header_read();
+    uint32_t metadata = samble_phy_rx_metadata_read();
+    uint64_t timestamp = samble_phy_rx_timestamp_read();
+    uint32_t aa = samble_phy_rx_aa_read();
 
-    uint8_t valid = metadata >> CSR_BLE_PHY_RX_METADATA_VALID_OFFSET & 0b1;
+    uint8_t valid = metadata >> CSR_SAMBLE_PHY_RX_METADATA_VALID_OFFSET & 0b1;
     uint16_t pdu_len =
-        metadata >> CSR_BLE_PHY_RX_METADATA_PDU_LEN_OFFSET & 0xff;
-    uint8_t ch_idx = metadata >> CSR_BLE_PHY_RX_METADATA_CH_IDX_OFFSET & 0xff;
+        metadata >> CSR_SAMBLE_PHY_RX_METADATA_PDU_LEN_OFFSET & 0xff;
+    uint8_t ch_idx = metadata >> CSR_SAMBLE_PHY_RX_METADATA_CH_IDX_OFFSET & 0xff;
     uint8_t pdu_type = header & 0xf;
 
     printf("Timestamp           : %lld us\n", timestamp);
@@ -95,21 +95,21 @@ static void ble_phy_isr(void) {
       decode_pdu_payload(pdu_len, pdu_type);
     }
 
-    ble_phy_rx_payload_buf_pop_write(1);
+    samble_phy_rx_payload_buf_pop_write(1);
 
     if (packet_count == 6)
-      ble_phy_abort_write(1);
+      samble_phy_abort_write(1);
   }
 }
 
 int main(void) {
   // Setup interrupts
 #ifdef CONFIG_CPU_HAS_INTERRUPT
-  ble_phy_ev_enable_write(1 << CSR_BLE_PHY_EV_ENABLE_PDU_DETECT_OFFSET |
-                          1 << CSR_BLE_PHY_EV_ENABLE_HEADER_DETECT_OFFSET);
+  samble_phy_ev_enable_write(1 << CSR_SAMBLE_PHY_EV_ENABLE_PDU_DETECT_OFFSET |
+                          1 << CSR_SAMBLE_PHY_EV_ENABLE_HEADER_DETECT_OFFSET);
   irq_setmask(0);
-  irq_attach(BLE_PHY_INTERRUPT, ble_phy_isr);
-  irq_setmask(irq_getmask() | 1 << BLE_PHY_INTERRUPT);
+  irq_attach(SAMBLE_PHY_INTERRUPT, ble_phy_isr);
+  irq_setmask(irq_getmask() | 1 << SAMBLE_PHY_INTERRUPT);
   irq_setie(1);
 #endif
 
