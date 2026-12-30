@@ -6,7 +6,6 @@
 
 #include "generated/csr.h"
 #include "irq.h"
-#include <stdio.h>
 
 #define BUFFER_DEPTH 1020
 
@@ -57,8 +56,6 @@ void ble_phy_disable(void) {
   samble_phy_disable();
   dbg_phy_disable_count++;
   phy_state = PHY_STATE_IDLE;
-  printf("D: %d %d %d\n", dbg_phy_rx_header_count, dbg_phy_rx_pdu_count,
-         dbg_phy_rx_invalid_count);
   return;
 }
 
