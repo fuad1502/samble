@@ -32,7 +32,7 @@ static enum phy_rx_state_t phy_rx_state;
 static int phy_ch_idx;
 static uint32_t phy_aa;
 static uint32_t phy_crcinit;
-static uint8_t phy_rx_pdu_buf[256];
+static uint8_t phy_rx_pdu_buf[2 + 255];
 static struct ble_mbuf_hdr phy_rx_hdr_buf;
 
 static int dbg_phy_enable_count;
@@ -185,7 +185,9 @@ static void samble_phy_isr_handler(void) {
         phy_rx_hdr_buf.rxinfo.flags |= BLE_MBUF_HDR_F_CRC_OK;
       }
 
-      ble_ll_rx_end(phy_rx_pdu_buf, &phy_rx_hdr_buf);
+      if (ble_ll_rx_end(phy_rx_pdu_buf, &phy_rx_hdr_buf) < 0) {
+        ble_phy_disable();
+      }
     }
 
     samble_phy_rx_payload_buf_pop_write(1);

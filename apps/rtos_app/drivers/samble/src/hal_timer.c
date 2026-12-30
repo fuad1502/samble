@@ -53,8 +53,10 @@ int hal_timer_stop(struct hal_timer *tmr) {
     pos = pos->link.tqe_next;
   }
 
-  if (!found)
+  if (!found) {
+    OS_EXIT_CRITICAL(sr);
     return -1;
+  }
 
   // Remove timer
   if (prev == NULL) {

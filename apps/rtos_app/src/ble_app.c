@@ -37,7 +37,7 @@ static void print_adv_fields(const struct ble_hs_adv_fields *fields) {
                    fields->uuids16_is_complete ? "" : "in");
     for (int i = 0; i < fields->num_uuids16; i++) {
       ble_uuid_to_str(&fields->uuids16[i].u, uuid_buf);
-      printf("%s ", uuid_buf);
+      console_printf("%s ", uuid_buf);
     }
     console_printf("\n");
   }
@@ -47,7 +47,7 @@ static void print_adv_fields(const struct ble_hs_adv_fields *fields) {
                    fields->uuids32_is_complete ? "" : "in");
     for (int i = 0; i < fields->num_uuids32; i++) {
       ble_uuid_to_str(&fields->uuids32[i].u, uuid_buf);
-      printf("%s ", uuid_buf);
+      console_printf("%s ", uuid_buf);
     }
     console_printf("\n");
   }
@@ -57,7 +57,7 @@ static void print_adv_fields(const struct ble_hs_adv_fields *fields) {
                    fields->uuids128_is_complete ? "" : "in");
     for (int i = 0; i < fields->num_uuids128; i++) {
       ble_uuid_to_str(&fields->uuids128[i].u, uuid_buf);
-      printf("%s ", uuid_buf);
+      console_printf("%s ", uuid_buf);
     }
     console_printf("\n");
   }
@@ -143,7 +143,7 @@ static int scan_event(struct ble_gap_event *event, void *arg) {
 
     char addr_buf[18];
     ble_addr_str(event->disc.addr.val, addr_buf, sizeof(addr_buf));
-    printf("Advertising address: %s\n", addr_buf);
+    console_printf("Advertising address: %s\n", addr_buf);
     print_adv_fields(&fields);
 
     return 0;
@@ -160,7 +160,7 @@ static int scan_event(struct ble_gap_event *event, void *arg) {
 }
 
 static void scan(void) {
-  struct ble_gap_disc_params scan_params;
+  struct ble_gap_disc_params scan_params = {0};
   scan_params.itvl = 500;
   scan_params.window = 250;
   scan_params.filter_policy = BLE_HCI_SCAN_FILT_NO_WL;
