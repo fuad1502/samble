@@ -33,7 +33,6 @@ struct PhyConfig {
 struct Cic {
     stages: u32,
     n: u32,
-    r: u32,
     fir_num_of_taps: u32,
 }
 

@@ -6,7 +6,6 @@ sample_rate = 4000000
 [cic]
 stages = 4
 n = 2
-r = 5
 fir_num_of_taps = 31
 
 [frame_detector]
