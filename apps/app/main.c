@@ -77,11 +77,11 @@ static void ble_phy_isr(void) {
     uint32_t metadata = samble_phy_rx_metadata_read();
     uint64_t timestamp = samble_phy_rx_timestamp_read();
     uint32_t aa = samble_phy_rx_aa_read();
+    uint8_t ch_idx = samble_phy_rx_ch_idx_read();
 
     uint8_t valid = metadata >> CSR_SAMBLE_PHY_RX_METADATA_VALID_OFFSET & 0b1;
     uint16_t pdu_len =
         metadata >> CSR_SAMBLE_PHY_RX_METADATA_PDU_LEN_OFFSET & 0xff;
-    uint8_t ch_idx = metadata >> CSR_SAMBLE_PHY_RX_METADATA_CH_IDX_OFFSET & 0xff;
     uint8_t pdu_type = header & 0xf;
 
     printf("Timestamp           : %lld us\n", timestamp);
@@ -105,8 +105,9 @@ static void ble_phy_isr(void) {
 int main(void) {
   // Setup interrupts
 #ifdef CONFIG_CPU_HAS_INTERRUPT
-  samble_phy_ev_enable_write(1 << CSR_SAMBLE_PHY_EV_ENABLE_PDU_DETECT_OFFSET |
-                          1 << CSR_SAMBLE_PHY_EV_ENABLE_HEADER_DETECT_OFFSET);
+  samble_phy_ev_enable_write(
+      1 << CSR_SAMBLE_PHY_EV_ENABLE_PDU_DETECT_OFFSET |
+      1 << CSR_SAMBLE_PHY_EV_ENABLE_HEADER_DETECT_OFFSET);
   irq_setmask(0);
   irq_attach(SAMBLE_PHY_INTERRUPT, ble_phy_isr);
   irq_setmask(irq_getmask() | 1 << SAMBLE_PHY_INTERRUPT);

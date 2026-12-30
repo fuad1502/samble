@@ -108,6 +108,8 @@ static void samble_phy_isr_handler(void) {
     dbg_phy_rx_header_count++;
 
     uint16_t header = samble_phy_rx_header_read();
+    uint32_t aa = samble_phy_rx_aa_read();
+    uint8_t ch_idx = samble_phy_rx_ch_idx_read();
     phy_rx_pdu_buf[0] = header & 0xFF;
     phy_rx_pdu_buf[1] = (header >> 8) & 0xFF;
   }

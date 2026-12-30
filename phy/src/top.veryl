@@ -146,14 +146,16 @@ module Top #(
     var fifo_pop: logic; // set in *INTERRUPT & FIFO POP LOGIC*
 
     // HEADER FIFO
-    var header_fifo_push : logic                             ;
-    var header_fifo_in   : logic<PDU_HEADER_LEN>             ;
-    var header_head_ptr  : logic<$clog2(MaxReceiveCount)>    ;
-    var header_fifo_head : logic<PDU_HEADER_LEN>             ;
-    var receive_buf_count: logic<$clog2(MaxReceiveCount + 1)>;
+    const HeaderFifoWidth  : u32                                = PDU_HEADER_LEN + TIMESTAMP_WIDTH + CH_IDX_LEN
+        + AA_LEN;
+    var   header_fifo_push : logic                             ;
+    var   header_fifo_in   : logic<HeaderFifoWidth>            ;
+    var   header_head_ptr  : logic<$clog2(MaxReceiveCount)>    ;
+    var   header_fifo_head : logic<HeaderFifoWidth>            ;
+    var   receive_buf_count: logic<$clog2(MaxReceiveCount + 1)>;
 
     inst header_fifo: FifoSymmetric #(
-        Width: PDU_HEADER_LEN ,
+        Width: HeaderFifoWidth,
         Depth: MaxReceiveCount,
     ) (
         i_data    : header_fifo_in   ,
@@ -179,29 +181,28 @@ module Top #(
 
             if header_found && !header_found_prev && processing_frame {
                 header_fifo_push = 1;
-                header_fifo_in   = header;
+                header_fifo_in   = {header, latched_timestamp, latched_ch_idx, latched_aa};
             } else {
                 header_fifo_push = 0;
             }
         }
     }
 
-    assign o_header = header_fifo_head;
+    assign {o_header, o_timestamp, o_ch_idx, o_aa} = header_fifo_head;
 
     // METADATA FIFO
     var pdu_len       : logic<$clog2(PDU_MAX_BYTES + 1)>; // set in *PDU Payload* section
     var pdu_fifo_count: logic<$clog2(BufferDepth + 1)>  ; // set in *PDU Payload* section
 
-    const MetadataWidth    : u32                                = $clog2(PDU_MAX_BYTES + 1) + TIMESTAMP_WIDTH
-        + CH_IDX_LEN + AA_LEN + 1;
+    const MetadataWidth    : u32                                = $clog2(PDU_MAX_BYTES + 1) + 1;
     var   push_metadata    : logic                             ;
     var   metadata_head_ptr: logic<$clog2(MaxReceiveCount)>    ;
     var   metadata_in      : logic<MetadataWidth>              ;
     var   metadata_head    : logic<MetadataWidth>              ;
     var   metadata_count   : logic<$clog2(MaxReceiveCount + 1)>;
 
-    assign metadata_in = {latched_timestamp, latched_ch_idx, latched_aa, valid, pdu_len};
-    assign {o_timestamp, o_ch_idx, o_aa, o_valid, o_pdu_len} = metadata_head;
+    assign metadata_in = {valid, pdu_len};
+    assign {o_valid, o_pdu_len} = metadata_head;
 
     inst metadata_fifo: FifoSymmetric #(
         Width: MetadataWidth  ,

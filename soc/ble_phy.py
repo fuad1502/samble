@@ -118,6 +118,10 @@ class BlePhy(LiteXModule):
             32,
             description="Matched access address of the oldest received packet.",
         )
+        self.rx_ch_idx = CSRStatus(
+            6,
+            description="The receiver channel index of the oldest packet.",
+        )
         self.rx_metadata = CSRStatus(
             fields=[
                 CSRField(
@@ -138,14 +142,6 @@ class BlePhy(LiteXModule):
                         " that corresponds to the oldest packet. Note that it"
                         " might be different than the length specified in PDU"
                         " header when the valid bit is not set to 1."
-                    ),
-                ),
-                CSRField(
-                    "ch_idx",
-                    6,
-                    offset=16,
-                    description=(
-                        "The receiver channel index of the oldest packet."
                     ),
                 ),
             ],
@@ -235,7 +231,7 @@ class BlePhy(LiteXModule):
                 o_o_header=self.rx_header.status,
                 o_o_timestamp=self.rx_timestamp.status,
                 o_o_aa=self.rx_aa.status,
-                o_o_ch_idx=self.rx_metadata.fields.ch_idx,  # pyright: ignore[reportAttributeAccessIssue]
+                o_o_ch_idx=self.rx_ch_idx.status,
                 o_o_valid=self.rx_metadata.fields.valid,  # pyright: ignore[reportAttributeAccessIssue]
                 o_o_pdu_len=self.rx_metadata.fields.pdu_len,  # pyright: ignore[reportAttributeAccessIssue]
                 o_o_header_detect=self.ev.header_detect.trigger,
