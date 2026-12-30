@@ -15,6 +15,8 @@ int main(void) {
          (unsigned)configTOTAL_HEAP_SIZE);
   printf("CPU:             %s @ %u Hz   tick: %u Hz\n", CONFIG_CPU_HUMAN_NAME,
          (unsigned)CONFIG_CLOCK_FREQUENCY, (unsigned)configTICK_RATE_HZ);
+  printf("RTOS Clock Rate: %ld Hz (%ld x CPU)\n", configCPU_CLOCK_HZ,
+         configCPU_CLOCK_HZ / CONFIG_CLOCK_FREQUENCY);
   puts("");
 
   ble_main();

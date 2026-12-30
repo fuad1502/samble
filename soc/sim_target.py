@@ -4,13 +4,22 @@ from migen import *  # pyright: ignore[reportWildcardImportFromLibrary]
 
 from litex.tools import litex_sim
 
+from fractions import Fraction
+
 from ble_phy import BlePhy, BlePhyPad, BlePhyPadDdr
 from timer import Timer
 
 
 class BlePhySimSoC(litex_sim.SimSoC):
-    def __init__(self, use_ddr: bool = True, data_width: int = 12, **kwargs):
+    def __init__(self, **kwargs):
         super().__init__(**kwargs)
+
+        # TODO: Parse settings from phy_config.toml
+        data_width: int = 12
+        use_ddr: bool = False
+        sys_clk_freq: float = 100e6
+        ddr_clk_freq: float = sys_clk_freq
+        iq_sample_rate: float = 20e6
 
         if use_ddr:
             i_clk_ddr = ClockSignal("sys")
@@ -26,10 +35,10 @@ class BlePhySimSoC(litex_sim.SimSoC):
             self.comb += i_d1.eq(o_d1)  # pyright: ignore[reportOperatorIssue]
             self.comb += i_d2.eq(o_d2)
         else:
-            i_inphase = Signal(max=2**data_width - 1)
-            i_quadrature = Signal(max=2**data_width - 1)
-            o_inphase = Signal(max=2**data_width - 1)
-            o_quadrature = Signal(max=2**data_width - 1)
+            i_inphase = Signal(data_width)
+            i_quadrature = Signal(data_width)
+            o_inphase = Signal(data_width)
+            o_quadrature = Signal(data_width)
             pads = BlePhyPad(
                 i_inphase=i_inphase,
                 i_quadrature=i_quadrature,
@@ -45,13 +54,25 @@ class BlePhySimSoC(litex_sim.SimSoC):
 
         # BLE PHY ----------------------------------------------------------------------------------
         self.submodules.samble_phy = (  # pyright: ignore[reportAttributeAccessIssue]
-            BlePhy(platform=self.platform, pads=pads, data_width=data_width)
+            BlePhy(
+                platform=self.platform,
+                pads=pads,
+                data_width=data_width,
+                sys_clk_freq=sys_clk_freq,
+                ddr_clk_freq=ddr_clk_freq,
+                iq_sample_rate=iq_sample_rate,
+            )
         )
         self.irq.add("samble_phy")
 
         # 32.768 kHz timer -------------------------------------------------------------------------
+        os_timer_ratio = Fraction(32768, int(sys_clk_freq))
         self.submodules.samble_os_timer = (  # pyright: ignore[reportAttributeAccessIssue]
-            Timer(multiplier=512, divider=15625, width=32)
+            Timer(
+                multiplier=os_timer_ratio.numerator,
+                divider=os_timer_ratio.denominator,
+                width=32,
+            )
         )
         self.irq.add("samble_os_timer")
 

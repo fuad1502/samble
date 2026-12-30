@@ -4,6 +4,8 @@
 
 from migen import *  # pyright: ignore[reportWildcardImportFromLibrary]
 
+from fractions import Fraction
+
 from litex.build.io import DDROutput
 from litex.gen import *
 
@@ -58,7 +60,7 @@ class FrontEnd(Module):
             "ODDR",
             p_DDR_CLK_EDGE="SAME_EDGE",
             p_INIT=0,
-            i_C=ClockSignal("sys"),  # TODO: use RX DDR Clock
+            i_C=ClockSignal("sys"),  # TODO: Use 64 MHz clock
             i_CE=1,
             i_D1=1,
             i_D2=0,
@@ -73,7 +75,7 @@ class FrontEnd(Module):
             "ODDR",
             p_DDR_CLK_EDGE="SAME_EDGE",
             p_INIT=0,
-            i_C=ClockSignal("sys"),
+            i_C=ClockSignal("sys"),  # TODO: Use 64 MHz clock
             i_CE=1,
             i_D1=self.tx_d1,
             i_D2=self.tx_d2,
@@ -214,6 +216,7 @@ class BaseSoC(SoCCore):
         data_width=12,
         sys_clk_freq=100e6,
         ddr_clk_freq=100e6,
+        iq_sample_rate=20e6,
         use_ps7_uart=True,
         **kwargs,
     ):
@@ -262,7 +265,9 @@ class BaseSoC(SoCCore):
         # BLE PHY Pad ------------------------------------------------------------------------------
         if use_ddr:
             i_clk_ddr = ClockSignal("sys")
-            assert ddr_clk_freq == sys_clk_freq
+            assert (
+                ddr_clk_freq == sys_clk_freq
+            )  # TODO: use 64 MHz for DDR clock
             i_d1 = Signal()
             i_d2 = Signal()
             o_d1 = Signal()
@@ -276,10 +281,10 @@ class BaseSoC(SoCCore):
             self.comb += i_d2.eq(o_d2)
 
         else:
-            i_inphase = Signal(max=2**data_width - 1)
-            i_quadrature = Signal(max=2**data_width - 1)
-            o_inphase = Signal(max=2**data_width - 1)
-            o_quadrature = Signal(max=2**data_width - 1)
+            i_inphase = Signal(data_width)
+            i_quadrature = Signal(data_width)
+            o_inphase = Signal(data_width)
+            o_quadrature = Signal(data_width)
             pads = BlePhyPad(
                 i_inphase=i_inphase,
                 i_quadrature=i_quadrature,
@@ -301,14 +306,19 @@ class BaseSoC(SoCCore):
                 data_width=data_width,
                 sys_clk_freq=sys_clk_freq,
                 ddr_clk_freq=ddr_clk_freq,
-                iq_sample_rate=20e6,
+                iq_sample_rate=iq_sample_rate,
             )
         )
         self.irq.add("samble_phy")
 
         # 32.768 kHz timer -------------------------------------------------------------------------
+        os_timer_ratio = Fraction(32768, int(sys_clk_freq))
         self.submodules.samble_os_timer = (  # pyright: ignore[reportAttributeAccessIssue]
-            Timer(multiplier=128, divider=390625, width=32)
+            Timer(
+                multiplier=os_timer_ratio.numerator,
+                divider=os_timer_ratio.denominator,
+                width=32,
+            )
         )
         self.irq.add("samble_os_timer")
 
@@ -334,12 +344,6 @@ def main():
         platform=tul_pynq_z2.Platform, description="LiteX SoC on Pynq Z2."
     )
     parser.add_target_argument(
-        "--sys-clk-freq",
-        default=100e6,
-        type=float,
-        help="System clock frequency.",
-    )
-    parser.add_target_argument(
         "--use-usb-uart",
         action="store_true",
         help="Use the Pmod USB-UART on JB instead of the PS7 EMIO UART.",
@@ -347,8 +351,13 @@ def main():
     add_pmod_args(parser)
     args = parser.parse_args()
 
+    # TODO: Parse settings from phy_config.toml
     soc = BaseSoC(
-        sys_clk_freq=args.sys_clk_freq,
+        use_ddr=True,
+        data_width=12,
+        sys_clk_freq=100e6,
+        ddr_clk_freq=100e6,
+        iq_sample_rate=20e6,
         use_ps7_uart=not args.use_usb_uart,
         **parser.soc_argdict,
     )

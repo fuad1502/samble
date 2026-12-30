@@ -197,6 +197,9 @@ NIMBLE_DEFINES := -DNIMBLE_CFG_CONTROLLER=1 -DNIMBLE_NPL_OS_EXTRA_INCLUDE=\"npl_
 
 CFLAGS += $(APP_INC) $(RTOS_INC) $(NIMBLE_INC) $(NIMBLE_DRV_INC) $(NIMBLE_DEFINES)
 
+# TODO: Parse from phy_config.toml
+CFLAGS += -DCONFIG_SYS_CLOCK_FREQUENCY=100000000
+
 # The assembler must be able to find freertos_risc_v_chip_specific_extensions.h
 # (and portContext.h) when building portASM.S. CFLAGS is passed to $(AS)
 # via the compile-helper macros in common.mak, but -I works for both.
