@@ -35,7 +35,7 @@ static void scan(void) {
   scan_params.filter_policy = 0;
   scan_params.limited = 0;
   scan_params.passive = 1;
-  scan_params.filter_duplicates = 1;
+  scan_params.filter_duplicates = 0;
 
   ble_gap_disc(BLE_OWN_ADDR_RANDOM, 1000, &scan_params, scan_event, NULL);
 }

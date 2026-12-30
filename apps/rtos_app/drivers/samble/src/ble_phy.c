@@ -8,6 +8,8 @@
 #include "irq.h"
 #include <stdio.h>
 
+#define BUFFER_DEPTH 1020
+
 enum phy_state_t {
   PHY_STATE_IDLE = 0,
   PHY_STATE_RX,
@@ -81,6 +83,33 @@ int ble_phy_rx_set_start_time(uint32_t cputime, uint8_t rem_usecs) {
   return 0;
 }
 
+void ble_phy_rxpdu_copy(uint8_t *dptr, struct os_mbuf *rxpdu) {
+  struct os_mbuf *om = rxpdu;
+  uint8_t *src = dptr;
+  uint32_t rem_len = OS_MBUF_PKTHDR(om)->omp_len;
+
+  while (rem_len > 0 && om != NULL) {
+    uint32_t space = OS_MBUF_TRAILINGSPACE(om);
+    uint32_t copy_len = (rem_len < space) ? rem_len : space;
+
+    memcpy(om->om_data, src, copy_len);
+    om->om_len = copy_len;
+    om = om->om_next.sle_next;
+
+    src += copy_len;
+    rem_len -= copy_len;
+  }
+
+  memcpy(BLE_MBUF_HDR_PTR(rxpdu), &phy_rx_hdr_buf, sizeof(struct ble_mbuf_hdr));
+}
+
+void ble_phy_transition_set(uint8_t trans, uint16_t usecs) { return; }
+
+int ble_phy_tx(ble_phy_tx_pducb_t pducb, void *pducb_arg) {
+  phy_state = PHY_STATE_TX;
+  return 0;
+}
+
 int ble_phy_tx_power_set(int dbm) { return 0; }
 
 int ble_phy_tx_power_round(int dbm) { return 0; }
@@ -107,11 +136,30 @@ static void samble_phy_isr_handler(void) {
 
     dbg_phy_rx_header_count++;
 
-    uint16_t header = samble_phy_rx_header_read();
-    uint32_t aa = samble_phy_rx_aa_read();
-    uint8_t ch_idx = samble_phy_rx_ch_idx_read();
-    phy_rx_pdu_buf[0] = header & 0xFF;
-    phy_rx_pdu_buf[1] = (header >> 8) & 0xFF;
+    if (phy_state == PHY_STATE_RX) {
+      uint16_t header = samble_phy_rx_header_read();
+      uint32_t timestamp = samble_phy_rx_timestamp_read();
+      uint8_t ch_idx = samble_phy_rx_ch_idx_read();
+
+      phy_rx_pdu_buf[0] = header & 0xFF;
+      phy_rx_pdu_buf[1] = (header >> 8) & 0xFF;
+
+      phy_rx_hdr_buf.beg_cputime =
+          (uint64_t)timestamp * MYNEWT_VAL(OS_CPUTIME_FREQ) / 1000000;
+      phy_rx_hdr_buf.rem_usecs =
+          timestamp - (uint64_t)phy_rx_hdr_buf.beg_cputime * 1000000 /
+                          MYNEWT_VAL(OS_CPUTIME_FREQ);
+      assert(phy_rx_hdr_buf.rem_usecs <= 31);
+
+      phy_rx_hdr_buf.rxinfo.flags = 0;
+      phy_rx_hdr_buf.rxinfo.rx_state = BLE_LL_STATE_SCANNING;
+      phy_rx_hdr_buf.rxinfo.channel = ch_idx;
+      phy_rx_hdr_buf.rxinfo.handle = 0;
+      phy_rx_hdr_buf.rxinfo.phy = BLE_PHY_1M;
+      phy_rx_hdr_buf.rxinfo.phy_mode = BLE_PHY_MODE_1M;
+
+      ble_ll_rx_start(phy_rx_pdu_buf, ch_idx, &phy_rx_hdr_buf);
+    }
   }
 
   if (pending & (1 << CSR_SAMBLE_PHY_EV_PENDING_PDU_DETECT_OFFSET)) {
@@ -124,6 +172,24 @@ static void samble_phy_isr_handler(void) {
     uint8_t valid = metadata >> CSR_SAMBLE_PHY_RX_METADATA_VALID_OFFSET & 0b1;
     if (!valid)
       dbg_phy_rx_invalid_count++;
+
+    if (phy_state == PHY_STATE_RX) {
+      uint16_t pdu_len =
+          metadata >> CSR_SAMBLE_PHY_RX_METADATA_PDU_LEN_OFFSET & 0xff;
+      uint32_t start_addr = samble_phy_rx_payload_buf_head_ptr_read();
+
+      for (int i = 0; i < pdu_len; i++) {
+        uint32_t addr = (start_addr + i) % BUFFER_DEPTH;
+        samble_phy_rx_payload_buf_ptr_write(addr);
+        phy_rx_pdu_buf[2 + i] = samble_phy_rx_payload_buf_data_read();
+      }
+
+      if (valid) {
+        phy_rx_hdr_buf.rxinfo.flags |= BLE_MBUF_HDR_F_CRC_OK;
+      }
+
+      ble_ll_rx_end(phy_rx_pdu_buf, &phy_rx_hdr_buf);
+    }
 
     samble_phy_rx_payload_buf_pop_write(1);
   }
