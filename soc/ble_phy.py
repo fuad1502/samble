@@ -208,7 +208,7 @@ class BlePhy(LiteXModule):
                 o_o_header=self.rx_header.status,
                 o_o_timestamp=self.rx_timestamp.status,
                 o_o_aa=self.rx_aa.status,
-                o_o_ch_idx=self.rx_metadata.fields.ch_idx,  # pyright: ignore[reportAttributeAccessIssue]
+                o_o_ch_idx=self.rx_ch_idx.status,
                 o_o_valid=self.rx_metadata.fields.valid,  # pyright: ignore[reportAttributeAccessIssue]
                 o_o_pdu_len=self.rx_metadata.fields.pdu_len,  # pyright: ignore[reportAttributeAccessIssue]
                 o_o_header_detect=self.ev.header_detect.trigger,
