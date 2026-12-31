@@ -35,7 +35,7 @@ class BlePhy(LiteXModule):
         pads: BlePhyPad | BlePhyPadDdr,
         data_width=12,
         sys_clk_freq=48e6,
-        ddr_clk_freq=48e6,  # TODO: When `use_emulator` is not set, this must be fixed to 64 MHz
+        ddr_clk_freq=64e6,
         iq_sample_rate=4e6,
         buffer_depth: int = 1020,
         use_emulator: bool = True,

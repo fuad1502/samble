@@ -60,7 +60,7 @@ class FrontEnd(Module):
             "ODDR",
             p_DDR_CLK_EDGE="SAME_EDGE",
             p_INIT=0,
-            i_C=ClockSignal("sys"),  # TODO: Use 64 MHz clock
+            i_C=ClockSignal("ddr"),
             i_CE=1,
             i_D1=1,
             i_D2=0,
@@ -75,7 +75,7 @@ class FrontEnd(Module):
             "ODDR",
             p_DDR_CLK_EDGE="SAME_EDGE",
             p_INIT=0,
-            i_C=ClockSignal("sys"),  # TODO: Use 64 MHz clock
+            i_C=ClockSignal("ddr"),
             i_CE=1,
             i_D1=self.tx_d1,
             i_D2=self.tx_d2,
@@ -180,30 +180,25 @@ class FrontEnd(Module):
 
 
 class _CRG(LiteXModule):
-    def __init__(self, platform, sys_clk_freq, use_ps7_clk=False):
+    def __init__(
+        self, platform, sys_clk_freq: float = 48e6, ddr_clk_freq: float = 64e6
+    ):
         self.rst = Signal()
         self.cd_sys = ClockDomain()
+        self.cd_ddr = ClockDomain()
 
         # # #
 
-        if use_ps7_clk:
-            assert sys_clk_freq == 100e6
-            self.comb += ClockSignal("sys").eq(
-                ClockSignal("ps7")
-            )  # pyright: ignore[reportOperatorIssue]
-            self.comb += ResetSignal("sys").eq(
-                ResetSignal("ps7") | self.rst
-            )  # pyright: ignore[reportOperatorIssue]
-        else:
-            self.pll = pll = S7PLL(speedgrade=-1)
-            self.comb += pll.reset.eq(  # pyright: ignore[reportOperatorIssue]
-                self.rst
-            )  # ensure that ethernet is connected otherwise the CPU will reset every 2-3 seconds
-            pll.register_clkin(platform.request("clk125"), 125e6)
-            pll.create_clkout(self.cd_sys, sys_clk_freq)
-            platform.add_false_path_constraints(
-                self.cd_sys.clk, pll.clkin
-            )  # Ignore sys_clk to pll.clkin path created by SoC's rst.
+        self.pll = pll = S7MMCM(speedgrade=-1)
+        self.comb += pll.reset.eq(  # pyright: ignore[reportOperatorIssue]
+            self.rst
+        )  # ensure that ethernet is connected otherwise the CPU will reset every 2-3 seconds
+        pll.register_clkin(platform.request("clk125"), 125e6)
+        pll.create_clkout(self.cd_ddr, ddr_clk_freq, margin=0.0)
+        pll.create_clkout(self.cd_sys, sys_clk_freq, margin=0.0)
+        platform.add_false_path_constraints(
+            self.cd_sys.clk, pll.clkin
+        )  # Ignore sys_clk to pll.clkin path created by SoC's rst.
 
 
 # BaseSoC ------------------------------------------------------------------------------------------
@@ -215,7 +210,7 @@ class BaseSoC(SoCCore):
         use_ddr=True,
         data_width=12,
         sys_clk_freq=48e6,
-        ddr_clk_freq=48e6,
+        ddr_clk_freq=64e6,
         iq_sample_rate=4e6,
         use_ps7_uart=True,
         **kwargs,
@@ -223,7 +218,7 @@ class BaseSoC(SoCCore):
         platform = tul_pynq_z2.Platform()
 
         # CRG --------------------------------------------------------------------------------------
-        self.crg = _CRG(platform, sys_clk_freq)
+        self.crg = _CRG(platform, sys_clk_freq, ddr_clk_freq)
 
         # SoCCore ----------------------------------------------------------------------------------
         if use_ps7_uart:
@@ -264,10 +259,7 @@ class BaseSoC(SoCCore):
 
         # BLE PHY Pad ------------------------------------------------------------------------------
         if use_ddr:
-            i_clk_ddr = ClockSignal("sys")
-            assert (
-                ddr_clk_freq == sys_clk_freq
-            )  # TODO: use 64 MHz for DDR clock
+            i_clk_ddr = ClockSignal("ddr")
             i_d1 = Signal()
             i_d2 = Signal()
             o_d1 = Signal()
@@ -326,6 +318,7 @@ class BaseSoC(SoCCore):
         platform.add_extension(front_end_pmod)
         front_end_pmod_pads = platform.request("front_end_pmod")
         front_end = FrontEnd(platform=platform, pads=front_end_pmod_pads)
+        # TODO: Connect to BlePhyPadDdr
         self.comb += front_end.tx_d1.eq(
             0
         )  # pyright: ignore[reportOperatorIssue]
@@ -361,7 +354,7 @@ def main():
         use_ddr=True,
         data_width=12,
         sys_clk_freq=float(args.cpu_clock_rate),
-        ddr_clk_freq=float(args.cpu_clock_rate),
+        ddr_clk_freq=64e6,
         iq_sample_rate=4e6,
         use_ps7_uart=not args.use_usb_uart,
         **parser.soc_argdict,
