@@ -23,6 +23,51 @@ def get_ble_channel_freq(channel_idx: int) -> float:
         return 2480e6
 
 
+def at86rf215_demod(
+    iq_in: NDArray[np.complex64],
+    fc_in: float,
+    fs_in: float,
+    f_lo: float,
+) -> NDArray[np.complex64]:
+    # Receiver front end settings
+    f_IF = 2000e3
+    f_BW = 2000e3
+    f_S = 4e6
+    f_CUT = 1.00 * f_S / 2
+
+    # Shift to target channel frequency
+    delta_freq = f_lo - f_IF - fc_in
+    t = np.arange(len(iq_in)) / fs_in
+    iq_shifted = iq_in.astype(np.complex128) * np.exp(
+        -1j * 2 * np.pi * delta_freq * t
+    )
+
+    # Receiver Analog Band-Pass Filter
+    cutoff = [f_IF - f_BW / 2, f_IF + f_BW / 2]
+    sos_bpf = sig.butter(2, cutoff, btype="bandpass", output="sos", fs=fs_in)
+    iq_filtered = sig.sosfilt(sos_bpf, iq_shifted)
+
+    # DOWN_MIX
+    delta_freq = -f_IF
+    t = np.arange(len(iq_filtered)) / fs_in
+    iq_mixed = iq_filtered.astype(np.complex128) * np.exp(
+        -1j * 2 * np.pi * delta_freq * t
+    )
+
+    # DOWN_SRC(1:SR)
+    r = int(fs_in / f_S)
+    iq_out = iq_mixed[::r].astype(np.complex64)
+
+    # POST_FLT
+    if f_CUT == f_S / 2:
+        pass
+    else:
+        # TODO: Implement digital filter here
+        assert False
+
+    return iq_out
+
+
 def max2830_demod(
     iq_in: NDArray[np.complex64],
     fc_in: float,
@@ -239,6 +284,9 @@ def main() -> None:
 
     data_file_path = sys.argv[1]
 
+    # Front end configuration
+    frontend = "AT86RF215"
+
     # Original IQ data
     dtype = np.dtype(np.complex64)
     fs_in = 100e6
@@ -249,8 +297,13 @@ def main() -> None:
     ch_idx = 39
     lo_f = get_ble_channel_freq(ch_idx)
 
-    # Get IQ data from MAX2830
-    iq_max2830 = max2830_demod(iq, fc_in, fs_in, lo_f)
+    # Get IQ data from front end
+    if frontend == "AT86RF215":
+        iq_frontend = at86rf215_demod(iq, fc_in, fs_in, lo_f)
+    elif frontend == "MAX2830":
+        iq_frontend = max2830_demod(iq, fc_in, fs_in, lo_f)
+    else:
+        assert False
 
     # Test signal
     # test_signal = np.array([1.0 + 0.5j, -1.0 - 0.5j], dtype=np.complex64)
@@ -289,7 +342,13 @@ def main() -> None:
     # ==========================================================================
 
     # Decimate to 4 MSPS. Passband @ 1 MHz
-    decimated_iq = cic_decimator(iq_max2830, 4, 5, 2, 0.25, 31)
+    if frontend == "AT86RF215":
+        r = 1
+    elif frontend == "MAX2830":
+        r = 5
+    else:
+        assert False
+    decimated_iq = cic_decimator(iq_frontend, 4, r, 2, 0.25, 31)
     decimated_iq = decimated_iq[0 : round(len(decimated_iq) / 4) * 4]
 
     # Demodulate
@@ -469,8 +528,14 @@ def main() -> None:
     # FFT
     input_fft = np.fft.fft(iq) / len(iq)
     input_freqs = np.fft.fftfreq(len(input_fft), 1 / 100e6) + fc_in
-    max2830_fft = np.fft.fft(iq_max2830) / len(iq_max2830)
-    max2830_freqs = np.fft.fftfreq(len(max2830_fft), 1 / 20e6)
+    if frontend == "AT86RF215":
+        frontend_fft = np.fft.fft(iq_frontend) / len(iq_frontend)
+        frontend_freqs = np.fft.fftfreq(len(frontend_fft), 1 / 4e6)
+    elif frontend == "MAX2830":
+        frontend_fft = np.fft.fft(iq_frontend) / len(iq_frontend)
+        frontend_freqs = np.fft.fftfreq(len(frontend_fft), 1 / 20e6)
+    else:
+        assert False
     decimated_fft = np.fft.fft(decimated_iq) / len(decimated_iq)
     decimated_freqs = np.fft.fftfreq(len(decimated_fft), 1 / 4e6)
 
@@ -487,7 +552,7 @@ def main() -> None:
 
     # Input specturm
     axs["A"].plot(input_freqs, 20 * np.log10(np.abs(input_fft)))
-    axs["A"].plot(max2830_freqs, 20 * np.log10(np.abs(max2830_fft)))
+    axs["A"].plot(frontend_freqs, 20 * np.log10(np.abs(frontend_fft)))
     axs["A"].plot(decimated_freqs, 20 * np.log10(np.abs(decimated_fft)))
     axs["A"].xaxis.set_major_formatter(ScalarFormatter(useMathText=True))
     axs["A"].yaxis.set_major_formatter(ScalarFormatter(useMathText=True))
@@ -506,9 +571,9 @@ def main() -> None:
         label="Input spectrum",
     )
     axs["B"].plot(
-        max2830_freqs,
-        20 * np.log10(np.abs(max2830_fft)),
-        label="MAX2830 spectrum",
+        frontend_freqs,
+        20 * np.log10(np.abs(frontend_fft)),
+        label=f"{frontend} spectrum",
     )
     axs["B"].plot(
         decimated_freqs,
@@ -530,7 +595,9 @@ def main() -> None:
 
     # IQ plot
     axs["C"].set_title("I/Q plot")
-    axs["C"].plot(iq_max2830.real, iq_max2830.imag, label="MAX2830 spectrum")
+    axs["C"].plot(
+        iq_frontend.real, iq_frontend.imag, label=f"{frontend} spectrum"
+    )
     axs["C"].plot(decimated_iq.real, decimated_iq.imag, label="4 MSPS spectrum")
     axs["C"].legend()
     axs["C"].grid()
