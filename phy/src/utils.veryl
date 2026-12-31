@@ -159,36 +159,29 @@ module Fir #(
     const Expansion    : u32 = Width + $clog2(N); // TODO: Calculate expansion required from Bs
     const ExpandedWidth: u32 = Width + Expansion;
 
-    var tap_d: signed logic<Width> [N - 1];
+    var scaled_d: signed logic<ExpandedWidth> [N];
+
+    always_comb {
+        for i in 0..N {
+            scaled_d[i] = (i_d as ExpandedWidth) * (Bs[N - i - 1] as ExpandedWidth);
+        }
+    }
+
+    var tap_d: signed logic<ExpandedWidth> [N];
 
     always_ff {
         if i_clk_en {
-            for i in 0..N - 1 {
+            for i in 0..N {
                 if i == 0 {
-                    tap_d[i] = i_d;
+                    tap_d[i] = scaled_d[i];
                 } else {
-                    tap_d[i] = tap_d[i - 1];
+                    tap_d[i] = tap_d[i - 1] + scaled_d[i];
                 }
             }
         }
     }
 
-    var scaled_d: signed logic<ExpandedWidth> [N];
-    var sums    : signed logic<ExpandedWidth> [N];
-
-    always_comb {
-        for i in 0..N {
-            if i == 0 {
-                scaled_d[i] = (i_d as ExpandedWidth) * (Bs[i] as ExpandedWidth);
-                sums[i]     = scaled_d[i];
-            } else {
-                scaled_d[i] = (tap_d[i - 1] as ExpandedWidth) * (Bs[i] as ExpandedWidth);
-                sums[i]     = sums[i - 1] + scaled_d[i];
-            }
-        }
-    }
-
-    assign o_d = (sums[N - 1] >>> Fractions) as Width;
+    assign o_d = (tap_d[N - 1] >>> Fractions) as Width;
 }
 
 module FirGeneric #(
@@ -206,36 +199,29 @@ module FirGeneric #(
     const Expansion    : u32 = Width + $clog2(N);
     const ExpandedWidth: u32 = Width + Expansion;
 
-    var tap_d: signed logic<Width> [N - 1];
+    var scaled_d: signed logic<ExpandedWidth> [N];
+
+    always_comb {
+        for i in 0..N {
+            scaled_d[i] = (i_d as ExpandedWidth) * (bs[N - i - 1] as ExpandedWidth);
+        }
+    }
+
+    var tap_d: signed logic<ExpandedWidth> [N];
 
     always_ff {
         if i_clk_en {
-            for i in 0..N - 1 {
+            for i in 0..N {
                 if i == 0 {
-                    tap_d[i] = i_d;
+                    tap_d[i] = scaled_d[i];
                 } else {
-                    tap_d[i] = tap_d[i - 1];
+                    tap_d[i] = tap_d[i - 1] + scaled_d[i];
                 }
             }
         }
     }
 
-    var scaled_d: signed logic<ExpandedWidth> [N];
-    var sums    : signed logic<ExpandedWidth> [N];
-
-    always_comb {
-        for i in 0..N {
-            if i == 0 {
-                scaled_d[i] = (i_d as ExpandedWidth) * (bs[i] as ExpandedWidth);
-                sums[i]     = scaled_d[i];
-            } else {
-                scaled_d[i] = (tap_d[i - 1] as ExpandedWidth) * (bs[i] as ExpandedWidth);
-                sums[i]     = sums[i - 1] + scaled_d[i];
-            }
-        }
-    }
-
-    assign o_d = (sums[N - 1] >>> Fractions) as Width;
+    assign o_d = (tap_d[N - 1] >>> Fractions) as Width;
 }
 
 module MultibitSynchronizer #(
