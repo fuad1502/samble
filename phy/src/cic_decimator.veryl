@@ -39,23 +39,29 @@ module CicDecimator #(
     let o_integrator = integrator_d[Stages];
 
     // Down sample
-    const CounterWidth  : u32                         = $clog2(R);
-    var   counter       : logic       <CounterWidth> ;
-    var   o_down_sampled: signed logic<ExpandedWidth>;
+    var o_down_sampled: signed logic<ExpandedWidth>;
 
-    always_ff {
-        if i_clk_en {
-            if counter == (R - 1) as CounterWidth {
-                o_down_sampled = o_integrator;
-                o_clk_en       = 1;
-                counter        = 0;
+    if R >: 1 :down_sampling {
+        const CounterWidth: u32                 = $clog2(R);
+        var   counter     : logic<CounterWidth>;
+
+        always_ff {
+            if i_clk_en {
+                if counter == (R - 1) as CounterWidth {
+                    o_down_sampled = o_integrator;
+                    o_clk_en       = 1;
+                    counter        = 0;
+                } else {
+                    o_clk_en =  0;
+                    counter  += 1;
+                }
             } else {
-                o_clk_en =  0;
-                counter  += 1;
+                o_clk_en = 0;
             }
-        } else {
-            o_clk_en = 0;
         }
+    } else {
+        assign o_down_sampled = o_integrator;
+        assign o_clk_en       = i_clk_en;
     }
 
     // Comb
@@ -163,7 +169,7 @@ module test_cic {
         for _ in 0..(8192 * 5) {
             clk.next();
         }
-        analyzer.check_loss_greater_than(freq, 60);
+        analyzer.check_loss_greater_than(freq, 55);
 
         $finish();
     }

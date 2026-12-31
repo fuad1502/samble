@@ -386,10 +386,16 @@ module top_test_not_buffered {
     var o_inphase   : signed logic<WIDTH>;
     var o_quadrature: signed logic<WIDTH>;
 
+    const FilePath: string = if IQ_SAMPLE_RATE == 4000000 ?
+        "test_bench/data/iq_at86rf215_4msps_39.npy"
+    :
+        "test_bench/data/iq_max2830_20msps_39.npy"
+    ;
+
     inst quadrature_gen: $comp::quadrature_generator #(
-        Width    : WIDTH                                     ,
+        Width    : WIDTH    ,
         Fractions: WIDTH - 2,
-        FilePath : "test_bench/data/iq_max2830_20msps_39.npy",
+        FilePath : FilePath ,
     ) (
         o_inphase     ,
         o_quadrature  ,
@@ -507,10 +513,16 @@ module top_test_buffered {
     var o_inphase   : signed logic<WIDTH>;
     var o_quadrature: signed logic<WIDTH>;
 
+    const FilePath: string = if IQ_SAMPLE_RATE == 4000000 ?
+        "test_bench/data/iq_at86rf215_4msps_39.npy"
+    :
+        "test_bench/data/iq_max2830_20msps_39.npy"
+    ;
+
     inst quadrature_gen: $comp::quadrature_generator #(
-        Width    : WIDTH                                     ,
+        Width    : WIDTH    ,
         Fractions: WIDTH - 2,
-        FilePath : "test_bench/data/iq_max2830_20msps_39.npy",
+        FilePath : FilePath ,
     ) (
         o_inphase     ,
         o_quadrature  ,
@@ -644,10 +656,16 @@ module top_test_abort {
     var o_inphase   : signed logic<WIDTH>;
     var o_quadrature: signed logic<WIDTH>;
 
+    const FilePath: string = if IQ_SAMPLE_RATE == 4000000 ?
+        "test_bench/data/iq_at86rf215_4msps_39.npy"
+    :
+        "test_bench/data/iq_max2830_20msps_39.npy"
+    ;
+
     inst quadrature_gen: $comp::quadrature_generator #(
-        Width    : WIDTH                                     ,
+        Width    : WIDTH    ,
         Fractions: WIDTH - 2,
-        FilePath : "test_bench/data/iq_max2830_20msps_39.npy",
+        FilePath : FilePath ,
     ) (
         o_inphase     ,
         o_quadrature  ,

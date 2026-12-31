@@ -2,7 +2,7 @@
 
 This document is meant to be a temporary issue tracker. Later, this should be removed and issues should be tracked in GitHub issues.
 
-- [ ] Allow bypassing CIC decimator. This is required to work with the AT86RF215 DDR interface.
+- [x] Allow bypassing CIC decimator. This is required to work with the AT86RF215 DDR interface.
 - [ ] Allow passing system clock frequency from `Makefile`.
 - [ ] Allow reading `phy_config.toml` to set the appropriate `iq_sample_rate` and `data_width` on LiteX targets.
 - [ ] Set appropriate multi-cycle constraint on slow PHY paths.

@@ -1,6 +1,6 @@
 width = 12
 sps = 4
-iq_sample_rate = 20000000
+iq_sample_rate = 4000000
 sample_rate = 4000000
 
 [cic]
@@ -30,4 +30,4 @@ frame_found_timeout = 50
 max_receive_count = 4
 
 [emulator]
-npy_file_path = "test_bench/data/iq_max2830_20msps_39.npy"
+npy_file_path = "test_bench/data/iq_at86rf215_4msps_39.npy"
