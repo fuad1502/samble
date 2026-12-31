@@ -1,10 +1,12 @@
+CPU_CLOCK_RATE ?= 50000000
+
 .PHONY: all
 all: app bitstream
 
 .PHONY: test
 test: test_bench_test configurator_test phy_test
 
-SOC_ARGS ?= --integrated-rom-size=0x20000 --integrated-sram-size=0x20000 --libc-mode=full
+SOC_ARGS ?= --integrated-rom-size=0x20000 --integrated-sram-size=0x20000 --libc-mode=full --cpu-clock-rate=$(CPU_CLOCK_RATE)
 
 .PHONY: run
 run: app
@@ -32,7 +34,7 @@ app: soc
 
 .PHONY: app-rtos
 app-rtos: soc
-	@$(MAKE) -C apps/rtos_app BUILD_DIR=../../soc/build/sim
+	@$(MAKE) -C apps/rtos_app BUILD_DIR=../../soc/build/sim CPU_CLOCK_RATE=$(CPU_CLOCK_RATE)
 
 .PHONY: soc
 soc: phy
@@ -53,7 +55,7 @@ app-hw: soc-hw
 
 .PHONY: app-hw-rtos
 app-hw-rtos: soc-hw
-	@$(MAKE) -C apps/rtos_app BUILD_DIR=../../soc/build/tul_pynq_z2
+	@$(MAKE) -C apps/rtos_app BUILD_DIR=../../soc/build/tul_pynq_z2 CPU_CLOCK_RATE=$(CPU_CLOCK_RATE)
 
 .PHONY: soc-hw
 soc-hw: phy

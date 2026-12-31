@@ -22,8 +22,8 @@ extern void vAssertCalled(const char *file, int line);
 #define configUSE_TICK_HOOK 0
 #define configUSE_MALLOC_FAILED_HOOK 1
 #define configUSE_DAEMON_TASK_STARTUP_HOOK 0
-#ifdef CONFIG_SYS_CLOCK_FREQUENCY
-#define configCPU_CLOCK_HZ ((unsigned long)CONFIG_SYS_CLOCK_FREQUENCY)
+#ifdef CONFIG_CPU_CLOCK_RATE
+#define configCPU_CLOCK_HZ ((unsigned long)CONFIG_CPU_CLOCK_RATE)
 #else
 #define configCPU_CLOCK_HZ ((unsigned long)CONFIG_CLOCK_FREQUENCY)
 #endif

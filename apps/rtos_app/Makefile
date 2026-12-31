@@ -6,6 +6,7 @@ endif
 
 BUILD_DIR := $(abspath $(BUILD_DIR))
 APP_BUILD_DIR = $(BUILD_DIR)/rtos_app
+CPU_CLOCK_RATE ?= 50000000
 
 include $(BUILD_DIR)/software/include/generated/variables.mak
 include $(SOC_DIRECTORY)/software/common.mak
@@ -197,8 +198,7 @@ NIMBLE_DEFINES := -DNIMBLE_CFG_CONTROLLER=1 -DNIMBLE_NPL_OS_EXTRA_INCLUDE=\"npl_
 
 CFLAGS += $(APP_INC) $(RTOS_INC) $(NIMBLE_INC) $(NIMBLE_DRV_INC) $(NIMBLE_DEFINES)
 
-# TODO: Parse from phy_config.toml
-CFLAGS += -DCONFIG_SYS_CLOCK_FREQUENCY=100000000
+CFLAGS += -DCONFIG_CPU_CLOCK_RATE=$(CPU_CLOCK_RATE)
 
 # The assembler must be able to find freertos_risc_v_chip_specific_extensions.h
 # (and portContext.h) when building portASM.S. CFLAGS is passed to $(AS)

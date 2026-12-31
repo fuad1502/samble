@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 
+import argparse
+import sys
+
 from migen import *  # pyright: ignore[reportWildcardImportFromLibrary]
 
 from litex.tools import litex_sim
@@ -11,15 +14,17 @@ from timer import Timer
 
 
 class BlePhySimSoC(litex_sim.SimSoC):
+    CPU_CLOCK_RATE: float = 50e6
+
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
         # TODO: Parse settings from phy_config.toml
         data_width: int = 12
-        use_ddr: bool = False
-        sys_clk_freq: float = 100e6
+        use_ddr: bool = True
+        sys_clk_freq: float = self.CPU_CLOCK_RATE
         ddr_clk_freq: float = sys_clk_freq
-        iq_sample_rate: float = 20e6
+        iq_sample_rate: float = 4e6
 
         if use_ddr:
             i_clk_ddr = ClockSignal("sys")
@@ -78,5 +83,21 @@ class BlePhySimSoC(litex_sim.SimSoC):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="SamBLE PHY SoC simulation target"
+    )
+    parser.add_argument(
+        "--cpu-clock-rate",
+        help=(
+            "Set perceived RTOS CPU clock rate. Verilator will still see the"
+            " clock rate as 1 MHz."
+        ),
+    )
+    args, remaining = parser.parse_known_args()
+
+    if args.cpu_clock_rate:
+        BlePhySimSoC.CPU_CLOCK_RATE = float(args.cpu_clock_rate)
+
+    sys.argv = [sys.argv[0], *remaining]
     litex_sim.SimSoC = BlePhySimSoC
     litex_sim.main()

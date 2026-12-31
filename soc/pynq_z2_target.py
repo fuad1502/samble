@@ -214,9 +214,9 @@ class BaseSoC(SoCCore):
         self,
         use_ddr=True,
         data_width=12,
-        sys_clk_freq=100e6,
-        ddr_clk_freq=100e6,
-        iq_sample_rate=20e6,
+        sys_clk_freq=50e6,
+        ddr_clk_freq=50e6,
+        iq_sample_rate=4e6,
         use_ps7_uart=True,
         **kwargs,
     ):
@@ -348,6 +348,11 @@ def main():
         action="store_true",
         help="Use the Pmod USB-UART on JB instead of the PS7 EMIO UART.",
     )
+    parser.add_argument(
+        "--cpu-clock-rate",
+        default=50e6,
+        help="Set CPU clock rate",
+    )
     add_pmod_args(parser)
     args = parser.parse_args()
 
@@ -355,9 +360,9 @@ def main():
     soc = BaseSoC(
         use_ddr=True,
         data_width=12,
-        sys_clk_freq=100e6,
-        ddr_clk_freq=100e6,
-        iq_sample_rate=20e6,
+        sys_clk_freq=float(args.cpu_clock_rate),
+        ddr_clk_freq=float(args.cpu_clock_rate),
+        iq_sample_rate=4e6,
         use_ps7_uart=not args.use_usb_uart,
         **parser.soc_argdict,
     )
