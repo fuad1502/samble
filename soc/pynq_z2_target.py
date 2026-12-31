@@ -214,8 +214,8 @@ class BaseSoC(SoCCore):
         self,
         use_ddr=True,
         data_width=12,
-        sys_clk_freq=50e6,
-        ddr_clk_freq=50e6,
+        sys_clk_freq=48e6,
+        ddr_clk_freq=48e6,
         iq_sample_rate=4e6,
         use_ps7_uart=True,
         **kwargs,
@@ -350,7 +350,7 @@ def main():
     )
     parser.add_argument(
         "--cpu-clock-rate",
-        default=50e6,
+        default=48e6,
         help="Set CPU clock rate",
     )
     add_pmod_args(parser)

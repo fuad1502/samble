@@ -1,4 +1,4 @@
-CPU_CLOCK_RATE ?= 50000000
+CPU_CLOCK_RATE ?= 48000000
 
 .PHONY: all
 all: app bitstream

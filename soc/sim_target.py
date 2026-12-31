@@ -14,7 +14,7 @@ from timer import Timer
 
 
 class BlePhySimSoC(litex_sim.SimSoC):
-    CPU_CLOCK_RATE: float = 50e6
+    CPU_CLOCK_RATE: float = 48e6
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
