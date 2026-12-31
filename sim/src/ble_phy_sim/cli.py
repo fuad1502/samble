@@ -284,8 +284,10 @@ def main() -> None:
 
     data_file_path = sys.argv[1]
 
-    # Front end configuration
+    # Configuration
     frontend = "AT86RF215"
+    export_frontend_iq = True
+    plot = False
 
     # Original IQ data
     dtype = np.dtype(np.complex64)
@@ -305,16 +307,24 @@ def main() -> None:
     else:
         assert False
 
+    if frontend == "AT86RF215":
+        fs_fe_msps = 4
+    elif frontend == "MAX2830":
+        fs_fe_msps = 20
+    else:
+        assert False
+
     # Test signal
     # test_signal = np.array([1.0 + 0.5j, -1.0 - 0.5j], dtype=np.complex64)
     # np.save("test_signal.npy", test_signal)
 
     # Save IQ data for Veryl test_bench
-    # scale = max(max(np.real(iq_max2830)), max(np.imag(iq_max2830)))
-    # np.save(
-    #     f"iq_max2830_20msps_{ch_idx}.npy",
-    #     iq_max2830 / scale,
-    # )
+    if export_frontend_iq:
+        scale = max(max(np.real(iq_frontend)), max(np.imag(iq_frontend)))
+        np.save(
+            f"iq_{frontend.lower()}_{fs_fe_msps}msps_{ch_idx}.npy",
+            iq_frontend / scale,
+        )
 
     # Save single frame IQ data for Veryl test_bench
     # frame = 0
@@ -342,12 +352,7 @@ def main() -> None:
     # ==========================================================================
 
     # Decimate to 4 MSPS. Passband @ 1 MHz
-    if frontend == "AT86RF215":
-        r = 1
-    elif frontend == "MAX2830":
-        r = 5
-    else:
-        assert False
+    r = int(fs_fe_msps / 4)
     decimated_iq = cic_decimator(iq_frontend, 4, r, 2, 0.25, 31)
     decimated_iq = decimated_iq[0 : round(len(decimated_iq) / 4) * 4]
 
@@ -524,6 +529,8 @@ def main() -> None:
     # ==========================================================================
     # PLOTTING
     # ==========================================================================
+    if not plot:
+        return
 
     # FFT
     input_fft = np.fft.fft(iq) / len(iq)
